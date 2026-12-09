@@ -8,6 +8,7 @@ import { LettoreBW2 } from './bw2.js';
 import { COLORI, TIPI_EN, efficacia, nomeTipo } from './tipi.js';
 import * as guida from './guida.js';
 import { IMG_GUIDA } from './percorsi.js';
+import { effettiMossa } from './effettimosse.js';
 import { modStatistiche, modMossa, haSecondario, norma as normaEn, CAMPO, ROMPISCHERMI, METEO_ABILITA, ROCCIA_METEO, modCampoStat, modCampoMossa } from './modificatori.js';
 
 const RAM = 0x02000000;
@@ -674,7 +675,7 @@ export function avviaTracker(fonte, dati, el, extra) {
     const descr = [dati.descrMossa?.(id), effettiHtml(id).replace(/<[^>]+>/g, '')].filter(Boolean).join(' — ');
     return `<div class="mv" title="${esc((tr('categorie')[cat] ?? '') + (descr ? ' — ' + descr : ''))}">
       ${ICONE_CAT[cat] ?? ICONE_CAT[0]}
-      ${lkMossa(id, `<span class="mv-nome" style="color:${COLORI[tipoM] ?? '#ddd'}"${tipoM !== d?.tipo ? ` title="${esc(motiviMod)}"` : ''}>${esc(nomeMossa(id))}</span>`)}
+      <span class="mv-cella">${lkMossa(id, `<span class="mv-nome" style="color:${COLORI[tipoM] ?? '#ddd'}"${tipoM !== d?.tipo ? ` title="${esc(motiviMod)}"` : ''}>${esc(nomeMossa(id))}</span>`)}${etichetteEffetti(id, d)}</span>
       ${iconaEff(eff)}
       <span class="n">${pp ?? d?.pp ?? ''}</span>
       ${(() => {
@@ -689,6 +690,11 @@ export function avviaTracker(fonte, dati, el, extra) {
       })()}
       <span class="n">${d && d.prec && d.prec <= 100 ? d.prec : '—'}</span>
     </div>`;
+  }
+  /** Gli effetti aggiuntivi della mossa in breve (effettimosse.js), accanto al nome: niente se fa solo danno. */
+  function etichetteEffetti(id, d) {
+    const ef = d ? effettiMossa(d, nomeEn(id), L() === 'it' ? 0 : 1) : [];
+    return ef.length ? `<span class="mv-ef">${ef.map((e) => `<span class="ef ${e.c}" title="${esc(e.d)}">${esc(e.t)}</span>`).join('')}</span>` : '';
   }
   const testaMosse = (n) => `<div class="mv mv-testa"><span class="mv-tit">${tr('mosse')} ${n}/4</span><span class="n">PP</span><span class="n">${tr('pot')}</span><span class="n">${tr('prec')}</span></div>`;
   const barraPs = (pct, p = null) => `<div class="hp"><span class="hp-et">${tr('ps')}</span><span class="barre"><i${p ? ` data-psv="${esc(idMon(p))}" data-reale="${p.ps}" data-max="${p.psMax}" data-f="b"` : ''} style="width:${pct}%;background:${coloreps(pct)}"></i></span></div>`;

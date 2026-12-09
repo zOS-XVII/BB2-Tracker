@@ -27,6 +27,44 @@ function stat(v) {
  * @param {import('./rom.js').Rom} rom
  * @param {{D: object}|null} guida i dati della guida (per scegliere i formati e verificarli), facoltativa
  */
+// dati di una mossa (36 byte, verificati sulla ROM di Boundless Black 2 1.0.9): 0 tipo, 1 "qualità" (che genere di
+// effetto: 0 solo danno, 1 stato, 2 statistiche, 3 cura, 4 danno + stato, 5 stato + statistiche al bersaglio,
+// 6 danno + statistiche al bersaglio, 7 danno + statistiche a chi la usa, 8 assorbe, 9 KO in un colpo, 10 campo,
+// 11 lato, 12 fa cambiare, 13 unica), 2 categoria, 3 potenza, 4 precisione, 5 PP, 6 priorità, 7 colpi (min | max << 4),
+// 8 u16 problema di stato (1 par, 2 sonno, 3 gelo, 4 scottatura, 5 veleno, 6 confusione, 7 infatuazione, 8 trappola...,
+// 0xFFFF speciale), 0x0A probabilità dell'effetto, 0x0B-0x0D durata (0x0C = 15: iperveleno), 0x0E brutto colpo,
+// 0x0F probabilità di tentennamento, 0x10 u16 sequenza (lo script dell'effetto), 0x12 assorbe (+) / contraccolpo (−) in %,
+// 0x13 cura in % (231 = −25: Scontro), 0x14 bersaglio (0 uno, 4 tutti i vicini, 5 avversari vicini, 7 sé, 8 tutti,
+// 10 campo, 11 lato avversario, 12 proprio lato...), 0x15-0x17 statistiche modificate (1 Att, 2 Dif, 3 AttSp, 4 DifSp,
+// 5 Vel, 6 Precisione, 7 Elusione, 8 tutte), 0x18-0x1A di quanti livelli, 0x1B-0x1D con che probabilità, 0x20 u32 flag.
+const s8 = (x) => (x << 24) >> 24;
+export function datiMossa(v) {
+  const d = { tipo: v[0], cat: v[2], pot: v[3], prec: v[4], pp: v[5] };
+  if (v.length >= 0x24) {
+    d.qualita = v[1];
+    d.priorita = s8(v[6]);
+    d.colpi = v[7] ? [v[7] & 15, v[7] >> 4] : null;
+    if (d.colpi && (d.colpi[0] < 1 || d.colpi[1] < d.colpi[0])) d.colpi = null;
+    d.stato = v[8] | (v[9] << 8);
+    d.probEffetto = v[0x0a];
+    d.statoTurni = v[0x0c];
+    d.brutto = v[0x0e];
+    d.tentennamento = v[0x0f];
+    d.sequenza = v[0x10] | (v[0x11] << 8);
+    d.assorbe = s8(v[0x12]);
+    d.cura = s8(v[0x13]);
+    d.bersaglio = v[0x14];
+    d.flag = (v[0x20] | (v[0x21] << 8) | (v[0x22] << 16) | (v[0x23] << 24)) >>> 0;
+    d.modifiche = [0, 1, 2]
+      .map((k) => ({ stat: v[0x15 + k], livelli: s8(v[0x18 + k]), prob: v[0x1b + k] }))
+      .filter((m) => m.stat >= 1 && m.stat <= 8 && m.livelli && Math.abs(m.livelli) <= 6);
+    // a chi: qualità 7 = danno + modifica a chi la usa, 6 e 5 = al bersaglio; mosse di stato: a chi la usa se il
+    // bersaglio è sé stesso (0x14 = 7) o il proprio lato, altrimenti al bersaglio
+    for (const m of d.modifiche) m.aChiLaUsa = d.qualita === 7 || (d.qualita !== 6 && d.qualita !== 5 && (d.bersaglio === 7 || d.bersaglio === 12 || d.bersaglio === 1));
+  }
+  return d;
+}
+
 export async function caricaDati(rom, guida = null) {
   const diag = {};
 
@@ -66,28 +104,6 @@ export async function caricaDati(rom, guida = null) {
   // ---------------------------------------------------------------- mosse
   // la tabella delle mosse: quella dei giochi originali o, se la hack l'ha spostata, quella che coincide con la guida
   let mosse = await rom.narc(MOSSE_NOTE);
-  // dati di una mossa (36 byte): 0 tipo, 1 "qualità" (che genere di effetto), 2 categoria, 3 potenza, 4 precisione, 5 PP,
-  // 6 priorità, 0x0A probabilità dell'effetto, 0x0F probabilità di tentennamento, 0x12 assorbe (+) / contraccolpo (−) in %,
-  // 0x15-0x17 statistiche modificate (1 Att, 2 Dif, 3 AttSp, 4 DifSp, 5 Vel, 6 Precisione, 7 Elusione, 8 tutte),
-  // 0x18-0x1A di quanti livelli, 0x1B-0x1D con che probabilità
-  const s8 = (x) => (x << 24) >> 24;
-  const datiMossa = (v) => {
-    const d = { tipo: v[0], cat: v[2], pot: v[3], prec: v[4], pp: v[5] };
-    if (v.length >= 0x1e) {
-      d.qualita = v[1];
-      d.priorita = s8(v[6]);
-      d.probEffetto = v[0x0a];
-      d.tentennamento = v[0x0f];
-      d.assorbe = s8(v[0x12]);
-      d.modifiche = [0, 1, 2]
-        .map((k) => ({ stat: v[0x15 + k], livelli: s8(v[0x18 + k]), prob: v[0x1b + k] }))
-        .filter((m) => m.stat >= 1 && m.stat <= 8 && m.livelli && Math.abs(m.livelli) <= 6);
-      // a chi: qualità 7 = danno + modifica a chi la usa, 6 = danno + modifica al bersaglio, 5 = (Attrazione...) al
-      // bersaglio; 2 = solo modifica: aumenti a chi la usa, diminuzioni al bersaglio
-      for (const m of d.modifiche) m.aChiLaUsa = d.qualita === 7 || (d.qualita === 2 && m.livelli > 0);
-    }
-    return d;
-  };
   const puntiMosse = (narc) => {
     if (!guida || !narc || narc.numero < 500) return 0;
     let ok = 0;
