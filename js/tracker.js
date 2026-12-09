@@ -1207,11 +1207,24 @@ export function avviaTracker(fonte, dati, el, extra) {
     const mons = G
       ? G.dex.mons.filter((m) => m.t.includes(t)).map((m) => lk('pokemon', m.k, `${m.i ? `<img class="spr mini" loading="lazy" alt="" src="${IMG_GUIDA}${m.i}">` : ''}${esc(N.tr(m.n, L()))}`, 'w-mon'))
       : elencoSpecie.filter((i) => tipiDi(i).includes(t)).map((i) => lkMon(i, `${sprite(i, 'mini')}${esc(nomeSpecie(i))}`, 0, 'w-mon'));
+    // tutte le mosse del tipo (dati della ROM), divise per categoria: fisiche e speciali dalla più forte, poi quelle di stato
+    const mosse = [];
+    for (let id = 1; id < dati.nomi.mosse.length; id++) {
+      const n = dati.nomi.mosse[id];
+      const dm = n && !/^-+$/.test(n.trim()) ? dati.mossa(id) : null;
+      if (dm && dm.tipo === t) mosse.push({ id, dm, n });
+    }
+    const perCat = [1, 2, 0].map((c) => {
+      const l = mosse.filter((x) => x.dm.cat === c).sort((a, b) => (b.dm.pot > 1 ? b.dm.pot : 0) - (a.dm.pot > 1 ? a.dm.pot : 0) || a.n.localeCompare(b.n));
+      return l.length ? `<div class="mv mv-testa"><span class="mv-tit">${tr('mosse')} · ${tr('categorie')[c]} (${l.length})</span><span class="n">PP</span><span class="n">${tr('pot')}</span><span class="n">${tr('prec')}</span></div>
+        <div class="r-mosse">${l.map((x) => rigaMossa(x.id, {})).join('')}</div>` : '';
+    }).join('');
     return {
       titolo: nomeTipo(t, L()),
       html: `<div class="r"><div class="w-pad">${chipTipo(t, false)}</div>
         <div class="mv mv-testa"><span class="mv-tit">${tr('attacco')}</span></div><div class="r-deb">${att}</div>
         <div class="mv mv-testa"><span class="mv-tit">${tr('difesa')}</span></div><div class="r-deb">${dif}</div>
+        ${perCat}
         <div class="mv mv-testa"><span class="mv-tit">${tr('pokemonTipo')} (${mons.length})</span></div><div class="w-mons">${mons.join('')}</div></div>`,
     };
   }
