@@ -24,6 +24,8 @@ const ETICHETTE = {
   pokedex: ['Pokédex', 'Pokédex'],
   mostra: ['Mostra', 'Show'],
   formeBase: ['Normali', 'Regular'],
+  formeLegg: ['Leggendari', 'Legendaries'],
+  formeLeggSp: ['Leggendari, misteriosi e Ultracreature', 'Legendaries, mythicals and Ultra Beasts'],
   formeMega: ['Mega', 'Mega'],
   formeGiga: ['Gigamax', 'Gigantamax'],
   formeAltre: ['Altre forme', 'Other forms'],
@@ -126,7 +128,7 @@ const stato = {
   dexQ: '', dexTipo: null, dexOrd: { k: 'd', dir: 1 },
   // filtro per voto delle statistiche base: quale statistica ('b' = totale, 0-5) e quali lettere (vuoto = tutte)
   dexVotoK: 'b', dexVoti: [],
-  // gruppi di forme nascosti nel Pokédex ('mega', 'giga', 'altre'; 'base' = le forme normali)
+  // gruppi di forme nascosti nel Pokédex ('legg', 'mega', 'giga', 'altre'; 'base' = le forme normali)
   dexNascoste: [],
   selvQ: '', selvTipo: null,
   lr: 25, n: 5,           // calcolatore del DexNav
@@ -733,11 +735,16 @@ function testoDex(d, m) {
   return [m.n, d.t(m.n), ...m.t.flatMap((t) => [D.types[t], d.t(D.types[t])]),
     ...[...m.a, m.h ?? 0].filter(Boolean).flatMap((a) => [D.abilities[a]?.[0] ?? '', d.t(D.abilities[a]?.[0])])].join(' ').toLowerCase();
 }
-/** Gruppo della forma per il filtro «Mostra»: normali, Mega (anche Necrozma Ultra e Terapagos Astrale), Gigamax, altre
+/** Gruppo della forma per il filtro «Mostra»: normali, leggendari, Mega (anche Necrozma Ultra e Terapagos Astrale), Gigamax, altre
  *  (Archeorisveglio, i Re di spada e scudo e le forme che si prendono in lotta). */
-const GRUPPI_FORMA = ['base', 'mega', 'giga', 'altre'];
+const GRUPPI_FORMA = ['base', 'legg', 'mega', 'giga', 'altre'];
+/** Numeri del Pokédex nazionale di leggendari, misteriosi e Ultracreature (le loro forme normali e regionali). */
+const intervallo = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const LEGGENDARI = new Set([144, 145, 146, 150, 151, 243, 244, 245, 249, 250, 251, ...intervallo(377, 386), ...intervallo(480, 494),
+  ...intervallo(638, 649), ...intervallo(716, 721), 772, 773, ...intervallo(785, 809), ...intervallo(888, 898), 905,
+  ...intervallo(1001, 1004), 1007, 1008, ...intervallo(1014, 1017), 1024, 1025]);
 function gruppoForma(m) {
-  if (!m.tag) return 'base';
+  if (!m.tag) return LEGGENDARI.has(m.d) ? 'legg' : 'base';
   if (m.tag === 'Mega') return /^Gigantamax /.test(m.n) ? 'giga' : 'mega';
   return 'altre';
 }
@@ -765,8 +772,9 @@ function pokedex(d) {
     .map(([v, s]) => `<option value="${v}"${String(stato.dexVotoK) === v ? ' selected' : ''}>${d.e(s)}</option>`).join('');
   const chipVoti = chip('data-g-dexvoto=""', d.e(d.l('tutti')), !stato.dexVoti.length) + ['S', 'A', 'B', 'C', 'D'].map((l) =>
     chip(`data-g-dexvoto="${l}"`, l, stato.dexVoti.includes(l), `--c:${COLORI_VOTO[l]};--ink:${testoSu(COLORI_VOTO[l])}`)).join('');
-  const nomiForma = { base: 'formeBase', mega: 'formeMega', giga: 'formeGiga', altre: 'formeAltre' };
-  const chipForme = GRUPPI_FORMA.map((g) => chip(`data-g-dexforma="${g}"${g === 'altre' ? ` title="${d.e(d.l('formeAltreSp'))}"` : ''}`,
+  const nomiForma = { base: 'formeBase', legg: 'formeLegg', mega: 'formeMega', giga: 'formeGiga', altre: 'formeAltre' };
+  const spieg = { legg: 'formeLeggSp', altre: 'formeAltreSp' };
+  const chipForme = GRUPPI_FORMA.map((g) => chip(`data-g-dexforma="${g}"${spieg[g] ? ` title="${d.e(d.l(spieg[g]))}"` : ''}`,
     d.e(d.l(nomiForma[g])), !stato.dexNascoste.includes(g))).join('');
   const elenco = righe.map(({ m, ok }) => `<div class="g-dex-voce${ok ? '' : ' g-noq'}" data-k="${d.e(m.k)}">${d.link('pokemon', m.k,
     `<span class="g-dex-num smorto">#${String(m.d).padStart(3, '0')}</span><span class="g-icona">${icona(d, m.k, m.i)}</span>` +
