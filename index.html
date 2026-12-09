@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BB2 Tracker</title>
+  <meta name="description" content="Emulatore DS nel browser (melonDS) con tracker per Pokémon Boundless Black 2. In-browser DS emulator with a tracker for Pokémon Boundless Black 2.">
+  <meta name="theme-color" content="#0b0c0f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232b6cd4'/><text x='16' y='22' font-size='14' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>B2</text></svg>">
+  <link rel="stylesheet" href="css/app.css?v=0.13.33">
+  <link rel="stylesheet" href="css/guida.css?v=0.13.33">
+</head>
+<body>
+  <header class="testa">
+    <div>
+      <h1>BB2 Tracker</h1>
+      <p data-t="sottotitolo"></p>
+    </div>
+    <div class="lingua" role="group" aria-label="Lingua / Language">
+      <button data-l="it">IT</button><button data-l="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="scelta" class="scelta">
+      <div id="zona" class="zona" tabindex="0" role="button">
+        <span class="icona">🎮</span>
+        <b data-t="carica"></b>
+        <span data-t="caricaAiuto"></span>
+        <input id="file" type="file" accept=".nds,.bin" hidden>
+      </div>
+      <div class="carta">
+        <h3 data-t="recenti"></h3>
+        <ul id="recenti" class="recenti"></ul>
+      </div>
+      <div class="carta carta-melon">
+        <h3>🍈 <span data-t="melonTitolo"></span></h3>
+        <p class="muted" data-t="melonAiuto"></p>
+        <ol class="passi">
+          <li><a class="btn" href="ponte/BB2-Ponte.exe" download data-t="scaricaPonte"></a> <small class="muted">Windows · 11 MB</small></li>
+          <li data-t="melonPasso2"></li>
+          <li data-t="melonPasso3"></li>
+        </ol>
+        <button id="btn-melon" class="btn primario" data-t="collegaMelon"></button>
+      </div>
+    </section>
+
+    <div class="gioco-e-pannello">
+      <section id="schermo" class="schermo" hidden>
+        <nav id="menu" class="menu-barra" aria-label="Menu"></nav>
+        <div id="gioco"></div>
+      </section>
+
+      <aside id="pannello" class="pannello" hidden>
+        <div id="carta-tracker" class="carta tracker" hidden>
+          <div id="tracker"></div>
+        </div>
+        <div class="stato-breve"><span id="breve"></span><button id="btn-copia" class="btn piccolo" data-t="copia"></button></div>
+        <details id="tecnico" class="tecnico" open>
+        <summary data-t="dettagli"></summary>
+        <div id="carta-ponte" class="carta" hidden>
+          <h3>🍈 melonDS</h3>
+          <dl id="info-ponte" class="info"></dl>
+          <p><button id="btn-rom-dati" class="btn" data-t="romPerDati"></button></p>
+          <p class="muted piccolo" data-t="permessoRete"></p>
+        </div>
+        <div class="carta">
+          <h3 data-t="rom"></h3>
+          <dl id="info-rom" class="info"></dl>
+        </div>
+        <div class="carta">
+          <h3 data-t="diagnostica"></h3>
+          <dl id="info-ram" class="info"></dl>
+        </div>
+        <div class="carta">
+          <h3 data-t="confronto"></h3>
+          <button id="btn-confronto" class="btn primario" data-t="avviaConfronto"></button>
+          <div id="confronto"></div>
+        </div>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="piede">
+    <p data-t="avvisoLegale"></p>
+    <p>
+      <b data-t="crediti"></b>:
+      <a href="https://melonds.kuribo64.net/" target="_blank" rel="noopener">melonDS</a> (GPL v3) ·
+      <a href="https://emulatorjs.org/" target="_blank" rel="noopener">EmulatorJS</a> (GPL v3) ·
+      <a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">Boundless Black 2</a> (magickappy) ·
+      <a href="https://www.twitch.tv/poly" target="_blank" rel="noopener">Poly</a> ·
+      <a href="https://github.com/zOS-XVII/BB2-Tracker" target="_blank" rel="noopener" data-t="sorgente"></a>
+    </p>
+    <p><code id="versione"></code></p>
+  </footer>
+
+  <script type="module" src="js/main.js?v=0.13.33"></script>
+</body>
+</html>

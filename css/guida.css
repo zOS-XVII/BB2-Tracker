@@ -1,0 +1,502 @@
+/* Guida di Boundless Black 2 nel tracker (js/guida.js): riquadri piatti come i menu del DS, carattere pixel.
+   Tutto sta dentro .trk, che dà colori e carattere; qui solo classi g-. Misure in em (il pannello è largo ~23-25em). */
+
+.trk .g-pag { font-size: .8em; line-height: 1.15; overflow-wrap: anywhere; }
+.trk .g-pag p { margin: .25em 0; }
+.trk .g-pag b { color: var(--r-giallo); }
+.trk .g-pag ul, .trk .g-pag ol { margin: 0; padding: 0; list-style: none; }
+.trk .g-pag a { color: inherit; }
+
+/* nascosti da filtri, ricerca, stagione, variante, livello della struttura */
+.trk .g-nof, .trk .g-noq, .trk .g-nos, .trk .g-nov, .trk .g-not, .trk .g-nog, .trk .g-nascosto { display: none !important; }
+
+/* ---- titoli */
+.trk .g-titolo { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .45em; margin: .1em 0 .3em; }
+.trk .g-h1 { margin: 0; font-size: 1.2em; font-weight: 400; color: var(--r-giallo); line-height: 1; }
+.trk .g-en { font-size: .75em; color: var(--r-smorto); }
+.trk .g-h2 { margin: .7em 0 .25em; font-size: .9em; font-weight: 400; color: var(--r-giallo); letter-spacing: .04em; text-transform: uppercase;
+  border-bottom: var(--r-linea) solid var(--r-bordo); padding-bottom: .05em; }
+.trk .g-h3 { margin: .6em 0 .25em; font-size: .95em; font-weight: 400; color: var(--r-testo); }
+.trk .g-h4 { margin: .3em 0 .15em; font-size: .8em; font-weight: 400; color: var(--r-giallo); }
+.trk .g-briciole, .trk .g-nav { font-size: .8em; margin: 0 0 .2em; color: var(--r-smorto); }
+.trk .g-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2em .6em; }
+.trk .g-frecce { display: flex; gap: .7em; }
+.trk .g-piccolo { font-size: .8em; }
+.trk .g-nowrap { white-space: nowrap; }
+.trk .g-n { text-align: right; font-variant-numeric: tabular-nums; }
+.trk .g-vuoto { margin: .3em 0; padding: .35em .5em; font-size: .85em; color: var(--r-smorto); border: var(--r-linea) dashed #4b4c53; }
+.trk .g-fonte { margin-top: .9em; font-size: .75em; color: var(--r-smorto); }
+.trk .g-nota { font-size: .85em; }
+
+/* ---- riquadri */
+.trk .g-box { border: var(--r-linea) solid var(--r-bordo); background: var(--r-bg); margin: 0 0 .4em; min-width: 0; }
+.trk .g-testa { margin: 0; padding: .1em .4em; background: var(--r-testa); border-bottom: var(--r-linea) solid var(--r-bordo);
+  font-size: .9em; font-weight: 400; color: var(--r-giallo); }
+.trk .g-testa .g-et { color: var(--r-testo); }
+.trk .g-corpo { padding: .3em .4em; }
+.trk .g-colonne { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15em, 100%), 1fr)); gap: 0 .4em; align-items: start; }
+.trk .g-avviso { border-color: var(--r-giallo); }
+.trk .g-avviso .g-testa { background: #3b3410; }
+.trk .g-scorri { overflow-x: auto; max-width: 100%; }
+
+/* ---- etichette, chip, campi */
+.trk .g-et { display: inline-block; margin: .05em .2em .05em 0; padding: 0 .3em; font-size: .75em; line-height: 1.25; background: #2c2d33; color: var(--r-testo);
+  border: .08em solid #55565d; vertical-align: middle; }
+.trk .g-et.g-tag { background: #45361a; color: #f0d49a; border-color: #7a6232; }
+.trk .g-et.g-req { background: #1f3d2c; color: #a8e6bf; border-color: #3f7a57; }
+.trk .g-ok { display: inline-block; padding: 0 .3em; font-size: .75em; background: #1f3d2c; color: var(--r-verde); border: .08em solid #3f7a57; vertical-align: middle; }
+.trk .g-voto { display: inline-block; min-width: 1.2em; padding: 0 .2em; text-align: center; font-size: .85em; line-height: 1.2;
+  background: var(--c); color: var(--ink); border: .08em solid rgba(0,0,0,.45); vertical-align: middle; }
+.trk .g-filtri { display: flex; flex-direction: column; gap: .2em; margin: 0 0 .4em; }
+.trk .g-gruppo { display: flex; flex-wrap: wrap; align-items: center; gap: .2em; font-size: .85em; }
+.trk .g-gruppo > .smorto { margin-right: .15em; }
+.trk .g-chip { padding: .05em .35em; font-size: .9em; line-height: 1.2; background: #15161a; color: var(--r-smorto);
+  border: var(--r-linea) solid #45464d; cursor: pointer; }
+.trk .g-chip:hover { color: var(--r-testo); border-color: var(--r-bordo); }
+.trk .g-chip[aria-pressed='true'] { background: var(--r-testa); color: var(--r-giallo); border-color: var(--r-giallo); }
+.trk .g-dex-tipi .g-chip[style][aria-pressed='true'] { background: var(--c); color: var(--ink); border-color: var(--r-testo); }
+.trk .g-cerca, .trk .g-select, .trk .g-num { font: inherit; font-size: .85em; padding: .1em .35em; background: #0f1014; color: var(--r-testo);
+  border: var(--r-linea) solid var(--r-bordo); border-radius: 0; min-width: 0; }
+.trk .g-cerca { width: 100%; }
+.trk .g-cerca:focus, .trk .g-select:focus, .trk .g-num:focus { outline: var(--r-linea) solid var(--r-giallo); outline-offset: 0; }
+.trk .g-varianti { display: flex; flex-wrap: wrap; align-items: center; gap: .2em; margin: .2em 0 .3em; font-size: .85em; }
+
+/* ---- sprite */
+.trk .g-spr { image-rendering: pixelated; object-fit: contain; display: inline-block; vertical-align: middle; }
+.trk .g-spr.g-ic { width: 1.6em; height: 1.6em; }
+.trk .g-spr.g-big { width: 4.4em; height: 4.4em; }
+.trk .g-foto { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.4em; height: 2.4em; }
+.trk .g-foto .g-spr { max-width: 100%; max-height: 100%; }
+.trk .g-foto-all { width: 3em; height: 3.4em; }
+.trk .g-icona { display: inline-flex; align-items: center; justify-content: center; width: 1.8em; flex: none; }
+.trk .g-shot { display: block; max-width: min(11em, 100%); margin: .3em 0; border: var(--r-linea) solid var(--r-bordo); image-rendering: pixelated; }
+
+/* ---- tabelle */
+.trk .g-tab { width: 100%; border-collapse: collapse; font-size: .85em; }
+.trk .g-tab th { padding: .05em .3em; background: var(--r-testa); color: var(--r-smorto); font-weight: 400; text-align: left; white-space: nowrap; }
+.trk .g-tab td { padding: .08em .3em; border-top: .06em solid #3a3b42; vertical-align: middle; }
+.trk .g-tab th.g-n, .trk .g-tab td.g-n { text-align: right; }
+.trk .g-tab tr.g-attuale td { background: #1f3d2c; color: var(--r-verde); }
+.trk .g-box-tab .g-corpo { padding: 0; }
+.trk .g-tab-mosse td:nth-child(2) { min-width: 6em; }
+.trk .g-tab-mosse td:nth-child(4) { white-space: nowrap; }
+
+/* tipi dentro testo e tabelle: in riga, piccoli */
+.trk .g-tipi { display: inline-flex; flex-wrap: wrap; gap: .15em; vertical-align: middle; }
+.trk .g-tipi > *, .trk .g-tipi .tipo { display: inline-block; }
+.trk .g-tipi .tipo { min-width: 4.2em; font-size: .7em; }
+.trk .g-punto { display: inline-block; width: .5em; height: .5em; margin-right: .25em; background: var(--c); border: .06em solid rgba(0,0,0,.5); vertical-align: middle; }
+
+/* ---- Pokédex */
+.trk .g-dex-voce { border-bottom: .06em solid #3a3b42; }
+.trk .g-dex-voce > * { display: grid !important; grid-template-columns: 2.4em 1.8em minmax(0, 1fr) auto; align-items: center; column-gap: .3em;
+  padding: .02em .35em; text-decoration: none; width: 100%; box-sizing: border-box; text-align: left; }
+.trk .g-dex-voce > *:hover { background: #2a2b31; }
+.trk .g-dex-num { font-size: .75em; }
+.trk .g-dex-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trk .g-punti { margin-left: .3em; }
+.trk .g-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trk .g-val .g-voto { margin-left: .25em; }
+
+/* ---- scheda di un Pokémon */
+.trk .g-testa-mon-in { display: flex; gap: .5em; align-items: center; }
+.trk .g-grande { flex: none; display: flex; align-items: center; justify-content: center; width: 4.6em; height: 4.6em; background: #111216; border: .08em solid #3a3b42; }
+.trk .g-testa-mon-dati { min-width: 0; display: flex; flex-direction: column; gap: .2em; }
+.trk .g-testa-mon-dati .g-titolo { margin: 0; }
+.trk .g-forma { font-size: .85em; padding: 0 .3em; border: .08em solid #45464d; background: #15161a; }
+.trk .g-forma.g-corrente { border-color: var(--r-giallo); color: var(--r-giallo); }
+.trk .g-stat { display: grid; grid-template-columns: auto auto auto minmax(2em, 1fr); align-items: center; gap: .1em .35em; font-size: .9em; }
+.trk .g-barra { display: block; height: .4em; background: #08080a; border: .06em solid #4b4c53; }
+.trk .g-barra em { display: block; height: 100%; background: var(--c); }
+.trk .g-stat .g-tot { margin-top: .15em; padding-top: .15em; border-top: .08em solid #4b4c53; align-self: stretch; display: flex; align-items: center; }
+.trk .g-stat .g-n.g-tot { justify-content: flex-end; }
+.trk .g-ab { margin: 0 0 .3em !important; }
+.trk .g-evo li { padding: .05em 0; }
+.trk .g-evo-mon.g-corrente { color: var(--r-giallo); }
+
+/* ---- elenchi di Pokémon con icona */
+.trk .g-lista-mon { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9em, 100%), 1fr)); gap: .05em .4em; font-size: .9em; }
+.trk .g-lista-mon li { display: flex; align-items: center; gap: .2em; min-width: 0; }
+.trk .g-lista-mon li > * { display: inline-flex; align-items: center; gap: .2em; min-width: 0; }
+
+/* ---- incontri selvatici (colori per rarità, piatti) */
+.trk .g-metodo + .g-metodo { margin-top: .3em; }
+.trk .g-incontri li { display: grid; grid-template-columns: 2.4em 1.8em minmax(0, 1fr) auto; align-items: center; column-gap: .3em;
+  padding: 0 .3em; margin-bottom: .08em; font-size: .9em; background: #26272d; border-left: .25em solid #45464d; }
+.trk .g-odds { text-align: right; font-variant-numeric: tabular-nums; }
+.trk .g-inc-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trk .g-r-common { background: #1f3d2c !important; border-left-color: #48e06c !important; }
+.trk .g-r-common .g-odds { color: #a8e6bf; }
+.trk .g-r-uncommon { background: #34391c !important; border-left-color: #c8d860 !important; }
+.trk .g-r-uncommon .g-odds { color: #dbe5a0; }
+.trk .g-r-rare { background: #45361a !important; border-left-color: #f0b040 !important; }
+.trk .g-r-rare .g-odds { color: #f0d49a; }
+.trk .g-r-very-rare { background: #4a2422 !important; border-left-color: #ff5252 !important; }
+.trk .g-r-very-rare .g-odds { color: #f5bdb3; }
+
+/* ---- allenatori */
+.trk .g-allenatore { padding: .3em .4em; }
+.trk .g-all-chi { display: flex; gap: .4em; align-items: center; }
+.trk .g-all-nomi { min-width: 0; flex: 1; }
+.trk .g-all-nome { font-size: 1.05em; color: var(--r-giallo); }
+.trk .g-chi-elenco { margin: .2em 0; font-size: .8em; }
+.trk .g-chi-elenco summary { cursor: pointer; color: var(--r-smorto); }
+.trk .g-sotto { margin: .3em 0 .1em; font-size: .75em; text-transform: uppercase; letter-spacing: .05em; }
+.trk .g-set-elenco { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13em, 100%), 1fr)); gap: .15em .4em; }
+.trk .g-set { display: flex; gap: .3em; align-items: flex-start; font-size: .85em; padding: .1em .2em; background: #26272d; border: .06em solid #3a3b42; }
+.trk .g-squadra { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10.5em, 100%), 1fr)); gap: .3em; margin-top: .3em; }
+.trk .g-poke { border: .08em solid #55565d; background: #26272d; padding: .2em .3em; min-width: 0; font-size: .9em; }
+.trk .g-poke-alto { display: flex; gap: .3em; align-items: center; }
+.trk .g-poke-dati { min-width: 0; display: flex; flex-direction: column; gap: .1em; }
+.trk .g-poke-nome { color: var(--r-testo); }
+.trk .g-fatti { font-size: .8em; margin-top: .1em; }
+.trk .g-tenuto, .trk .g-tenuto * { color: #f0d49a; }
+.trk .g-mosse { margin-top: .15em !important; display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 .3em; font-size: .8em; }
+.trk .g-mosse li { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trk .g-riga-all { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); column-gap: .35em; align-items: center; padding: .15em 0;
+  border-bottom: .06em solid #3a3b42; }
+.trk .g-riga-all:last-child { border-bottom: 0; }
+.trk .g-riga-chi { min-width: 0; }
+.trk .g-icone { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .1em .25em; }
+.trk .g-riga-all .g-icone { grid-column: 2; }
+.trk .g-riga-all > .g-foto { grid-row: span 2; }
+.trk .g-mini > * { display: inline-flex; align-items: flex-end; gap: 0; font-size: .75em; color: var(--r-smorto); }
+.trk .g-mini .g-spr.g-ic { width: 2em; height: 2em; }
+.trk .g-mini-lv { margin-left: -.2em; }
+.trk .g-nav-all { margin-top: .3em; }
+
+/* ---- leggendari, strumenti, strutture */
+.trk .g-leggenda { display: flex; gap: .3em; align-items: flex-start; }
+.trk .g-art { flex: none; width: 4.4em; padding: .2em; }
+.trk .g-art .g-art-img { width: 4.2em; height: 4.2em; image-rendering: auto; }
+.trk .g-leggenda .g-corpo { min-width: 0; flex: 1; }
+.trk .g-leg-nome { color: var(--r-giallo); }
+.trk .g-dl { margin: .2em 0 0; font-size: .85em; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .05em .4em; }
+.trk .g-dl dt { color: var(--r-smorto); }
+.trk .g-dl dd { margin: 0; }
+.trk .g-indice .g-corpo { display: flex; flex-wrap: wrap; gap: .2em; font-size: .85em; }
+.trk .g-gruppo-str { margin: .35em 0 .1em; padding: 0 .3em; background: var(--r-testa); color: var(--r-giallo); font-size: .85em; }
+.trk .g-riga-str { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); column-gap: .35em; align-items: start; padding: .15em 0; border-bottom: .06em solid #3a3b42; }
+.trk .g-riga-str:last-child { border-bottom: 0; }
+.trk .g-shots { grid-column: 2; }
+.trk .g-dove { font-size: .85em; color: var(--r-smorto); }
+.trk .g-dove a, .trk .g-insieme p a { color: var(--r-testo); }
+.trk .g-medaglie { display: flex; align-items: center; gap: .3em; font-size: .75em; margin-top: .1em; }
+.trk .g-pips { display: inline-flex; gap: .12em; }
+.trk .g-pip { display: inline-block; width: .45em; height: .45em; background: #3a3b42; }
+.trk .g-pip.g-on { background: var(--r-giallo); }
+.trk .g-insieme { padding: .2em 0; border-bottom: .06em solid #3a3b42; }
+.trk .g-lista-str { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9em, 100%), 1fr)); gap: 0 .4em; font-size: .85em; }
+.trk .g-lista-str li > * { display: inline-flex; align-items: center; gap: .2em; }
+.trk .g-carta-str > * { display: flex !important; flex-direction: column; gap: .2em; padding: .3em .4em; text-decoration: none; width: 100%; box-sizing: border-box; text-align: left; }
+.trk .g-str-tit { color: var(--r-giallo); }
+.trk .g-str-icone { display: flex; flex-wrap: wrap; gap: .1em; }
+.trk .g-str-icone .g-spr { height: 1.8em; max-width: 2.2em; }
+.trk .g-str-info { font-size: .8em; }
+.trk .g-settimana { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6em, 1fr)); gap: .2em; margin-bottom: .4em; }
+.trk .g-settimana .g-box { margin: 0; padding: .1em .3em; display: flex; flex-direction: column; font-size: .8em; }
+.trk .g-warp { display: flex; flex-wrap: wrap; gap: .4em; align-items: flex-start; }
+.trk .g-warp > div { flex: 1; min-width: 12em; }
+.trk .g-warp-shot { width: 10em; margin: 0; }
+.trk .g-warp + .g-lista-mon { margin-top: .4em; }
+
+/* ---- DexNav */
+.trk .g-passi { padding-left: 1.1em !important; }
+.trk ol.g-passi { list-style: decimal !important; }
+.trk ul.g-passi { list-style: square !important; }
+.trk .g-passi li { margin-bottom: .2em; }
+.trk .g-campi { display: flex; flex-wrap: wrap; gap: .3em .7em; align-items: flex-end; }
+.trk .g-campi label { display: flex; flex-direction: column; gap: .1em; font-size: .85em; color: var(--r-smorto); }
+.trk .g-num { width: 5em; }
+.trk .g-rapidi { display: flex; flex-wrap: wrap; gap: .15em; font-size: .85em; }
+.trk .g-esito { margin: .5em 0 .3em !important; }
+.trk .g-barre-calcolo { display: grid; grid-template-columns: auto auto minmax(3em, 1fr); gap: .15em .4em; align-items: center; font-size: .9em; }
+.trk .g-barre-calcolo i { display: block; height: .45em; background: #08080a; border: .06em solid #4b4c53; }
+.trk .g-barre-calcolo em { display: block; height: 100%; background: var(--c); }
+
+/* ---- stile della documentazione di Boundless Black 2: riquadri arrotondati, intestazioni grigie, pillole */
+.trk .g-h1 { font-size: 1.3em; font-weight: 800; color: var(--r-testo); letter-spacing: .01em; }
+.trk .g-h2 { font-size: .9em; font-weight: 800; color: var(--r-testo); text-transform: none; letter-spacing: 0; border-bottom: 0; margin: 1em 0 .4em; }
+.trk .g-h3 { font-weight: 800; }
+.trk .g-box { border: 1px solid var(--r-bordo); border-radius: 16px; overflow: hidden; margin-bottom: .6em; }
+.trk .g-testa { padding: .45em .8em; font-size: .65em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #f2f4f7; border-bottom: 1px solid var(--r-bordo); }
+.trk .g-avviso { border-color: #7a6232; }
+.trk .g-vuoto { border: 1px dashed var(--r-bordo); border-radius: 10px; }
+.trk .g-et, .trk .g-ok { padding: .05em .55em; border: 0; border-radius: 999px; font-weight: 800; font-size: .6em; }
+.trk .g-chip { padding: .2em .7em; font-size: .7em; font-weight: 700; border-radius: 999px; background: var(--r-morbido); color: var(--r-testo); border: 1px solid var(--r-bordo); opacity: .85; }
+.trk .g-chip:hover { opacity: 1; }
+.trk .g-chip[aria-pressed='true'] { background: var(--r-blu); color: #fff; border-color: var(--r-blu); opacity: 1; }
+.trk .g-cerca, .trk .g-select, .trk .g-num { padding: .35em .6em; font-size: .75em; background: #15171c; border: 1px solid var(--r-bordo); border-radius: 10px; }
+.trk .g-shot { border: 0; border-radius: 10px; }
+.trk .g-tab { font-size: .7em; font-variant-numeric: tabular-nums; }
+.trk .g-tab th { padding: .45em .6em; font-size: .8em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.trk .g-tab td { padding: .3em .6em; border-top: 1px solid rgb(127 127 127 / .14); }
+.trk .g-punto, .trk .g-pip { border-radius: 50%; }
+.trk .g-dex-voce { border-bottom: 1px solid rgb(127 127 127 / .14); }
+.trk .g-dex-voce > *:hover { background: #262b34; }
+.trk .g-grande { border: 0; border-radius: 12px; background: #2a2f38; }
+.trk .g-forma { border-radius: 999px; padding: .05em .6em; border: 1px solid var(--r-bordo); background: var(--r-morbido); }
+.trk .g-forma.g-corrente { background: var(--r-blu); border-color: var(--r-blu); color: #fff; }
+.trk .g-barra { height: .3em; border: 0; border-radius: 999px; background: #2a2f38; overflow: hidden; }
+.trk .g-barra em { border-radius: 999px; }
+.trk .g-stat .g-tot { border-top: 1px solid var(--r-bordo); }
+.trk .g-r-common, .trk .g-r-uncommon, .trk .g-r-rare, .trk .g-r-very-rare { border-radius: 8px; }
+.trk .g-all-nome { color: var(--r-testo); font-weight: 800; }
+.trk .g-set, .trk .g-poke { border: 1px solid var(--r-bordo); border-radius: 10px; background: var(--r-morbido); }
+.trk .g-gruppo-str { padding: .3em .6em; border-radius: 10px; background: var(--r-morbido); color: var(--r-testo); font-weight: 800; }
+.trk .g-riga-str, .trk .g-insieme, .trk .g-riga-all { border-bottom-color: rgb(127 127 127 / .14); }
+.trk .g-barre-calcolo i { border: 0; border-radius: 999px; background: #2a2f38; overflow: hidden; }
+
+/* ---- elenco allenatori con le schede complete; righe dei selvatici un po' più alte */
+.trk .g-luogo-all { margin-bottom: 1.2em; content-visibility: auto; contain-intrinsic-size: auto 600px; }
+.trk .g-titolo-luogo { margin: 0 0 .4em; font-size: 1.15em; font-weight: 800; }
+.trk .g-elenco-all .g-allenatore { margin-bottom: .7em; padding: .6em .8em; }
+.trk .g-allenatore .g-all-chi { display: flex; align-items: center; gap: .5em; }
+.trk .g-squadra { grid-template-columns: repeat(auto-fill, minmax(min(13em, 100%), 1fr)); gap: .5em; margin-top: .5em; }
+.trk .g-poke { padding: .45em .6em; }
+.trk .g-poke .g-foto { width: 2.8em; height: 2.8em; background: #2a2f38; border-radius: 10px; }
+.trk .g-poke-nome { font-weight: 800; }
+.trk .g-fatti { margin-top: .25em; font-size: .75em; color: var(--r-smorto); }
+.trk .g-mosse { margin-top: .4em !important; padding-top: .35em !important; border-top: 1px solid rgb(127 127 127 / .14); font-size: .75em; row-gap: .15em; }
+.trk .g-incontri li { padding: .3em .5em; margin-bottom: .2em; border-radius: 8px; }
+.trk .g-colonne > .g-box { content-visibility: auto; contain-intrinsic-size: auto 400px; }
+
+/* ---- dati della mossa in grande */
+.trk .g-mossa-dati { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4em; padding: .5em; }
+.trk .g-md { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2em; padding: .55em .4em; background: var(--r-morbido); border-radius: 12px; text-align: center; min-width: 0; }
+.trk .g-md-et { font-size: .55em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--r-smorto); }
+.trk .g-md-v { font-size: 1.35em; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.trk .g-md-tipo .tipo { font-size: .55em; padding: .15em .8em; }
+.trk .g-md-cat .g-md-v { font-size: 1em; }
+.trk .g-cat-1 .g-md-v { color: #f5b544; }
+.trk .g-cat-2 .g-md-v { color: #5aa9ff; }
+.trk .g-cat-0 .g-md-v { color: #9aa3b2; }
+@container (max-width: 560px) { .trk .g-mossa-dati { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- elenchi di Pokémon: nomi su una riga, etichette (es. Nascosta) senza andare a capo */
+.trk .g-lista-mon { grid-template-columns: repeat(auto-fill, minmax(min(12em, 100%), 1fr)); }
+.trk .g-lista-mon li > a span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trk .g-et { white-space: nowrap; flex: none; }
+.trk .g-descr { margin: .2em 0; font-size: .85em; line-height: 1.45; }
+
+.trk .g-effetti { display: flex; flex-wrap: wrap; gap: .3em; margin: .2em 0 .3em; }
+.trk .g-eff { padding: .2em .7em; border-radius: 999px; background: var(--r-morbido); font-size: .75em; font-weight: 700; }
+.trk .g-eff.su { background: #1f3d2c; color: #a8e6bf; }
+.trk .g-eff.giu { background: #4a2422; color: #f5bdb3; }
+.trk .g-eff-frase { font-weight: 700; }
+.trk .g-eff-frase .su { color: var(--r-verde); }
+.trk .g-eff-frase .giu { color: var(--r-rosso); }
+
+/* ---- tipi e categorie nella guida; righe più alte in Pokédex e tabelle delle mosse */
+.trk .g-tipi { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.trk .g-tipi .tipo { min-width: 74px; font-size: 12px; }
+.trk .g-md-tipo .tipo { font-size: 14px; min-width: 90px; padding: 4px 12px; }
+.trk .g-md-cat .cat-badge { font-size: 14px; min-width: 90px; padding: 4px 12px; }
+.trk .g-tab-mosse td { padding: .55em .6em; }
+.trk .g-dex-voce > * { padding-top: .35em !important; padding-bottom: .35em !important; }
+.trk .g-difesa .deb { margin: .25em 0; }
+/* Pokédex: i tipi come riquadri in una colonna */
+.trk .g-dex-voce > * { grid-template-columns: 2.4em 1.8em minmax(0, 1fr) 11em auto !important; }
+.trk .g-dex-tipi { display: flex; gap: 4px; justify-content: flex-start; }
+.trk .g-dex-tipi .tipo { min-width: 0; width: 5.4em; padding: 2px 3px; font-size: 11px; }
+@container (max-width: 520px) { .trk .g-dex-voce > * { grid-template-columns: 2.4em 1.8em minmax(0, 1fr) auto auto !important; } .trk .g-dex-tipi .tipo { width: auto; } }
+
+/* ---- MT: righe alte, dati a destra, descrizione e posizione sotto */
+.trk .g-elenco-mt { padding: 0; }
+.trk .g-mt { padding: .7em .9em; border-top: 1px solid rgb(127 127 127 / .14); }
+.trk .g-mt:first-child { border-top: 0; }
+.trk .g-mt-alto { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto 4.2em 4.2em 3.4em; align-items: center; column-gap: .7em; }
+.trk .g-mt-sigla { font-weight: 800; color: var(--r-smorto); font-variant-numeric: tabular-nums; }
+.trk .g-mt-nome { font-weight: 800; font-size: 1.05em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trk .g-mt-badge { display: flex; gap: 4px; }
+.trk .g-mt-num { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.trk .g-mt-num small { font-size: .5em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--r-smorto); }
+.trk .g-mt-num b { font-size: 1em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.trk .g-mt-descr { margin: .45em 0 0 3.9em; font-size: .72em; line-height: 1.45; }
+.trk .g-mt-dove { margin: .3em 0 0 3.9em; font-size: .68em; }
+@container (max-width: 640px) {
+  .trk .g-mt-alto { grid-template-columns: 3em minmax(0, 1fr) 3.6em 3.6em 3em; row-gap: .3em; }
+  .trk .g-mt-badge { grid-column: 2 / -1; grid-row: 2; }
+  .trk .g-mt-descr, .trk .g-mt-dove { margin-left: 0; }
+}
+.trk .g-mt .g-mt-num b { color: var(--r-testo); }
+.trk .g-mt .g-mt-descr, .trk .g-mt .g-mt-dove { margin-left: 78px; margin-right: 0; }
+.trk .g-mt .g-mt-descr { margin-top: .5em; margin-bottom: 0; }
+@container (max-width: 640px) { .trk .g-mt .g-mt-descr, .trk .g-mt .g-mt-dove { margin-left: 0; } }
+/* MT oltre la 99 (MT100...): la sigla non va a capo */
+.trk .g-mt-alto { grid-template-columns: 4em minmax(0, 1fr) auto 4.2em 4.2em 3.4em; }
+.trk .g-mt-sigla { white-space: nowrap; }
+.trk .g-mt .g-mt-descr, .trk .g-mt .g-mt-dove { margin-left: 94px; }
+@container (max-width: 640px) {
+  .trk .g-mt-alto { grid-template-columns: 4em minmax(0, 1fr) 3.6em 3.6em 3em; }
+  .trk .g-mt .g-mt-descr, .trk .g-mt .g-mt-dove { margin-left: 0; }
+}
+
+/* ---- Level cap: righe alte, testo più grande */
+.trk .g-livelli { padding: 0; }
+.trk .g-lc { display: grid; grid-template-columns: minmax(9em, 1.1fr) 7em minmax(0, 2fr); align-items: center; column-gap: 1em; padding: .75em 1em; font-size: .9em;
+  border-top: 1px solid rgb(127 127 127 / .14); }
+.trk .g-lc:first-child { border-top: 0; }
+.trk .g-lc-fase { display: flex; flex-direction: column; gap: .3em; }
+.trk .g-lc-fase b { font-weight: 800; }
+.trk .g-lc-pill { display: inline-block; padding: .2em .8em; border-radius: 999px; background: #1f3d2c; color: #a8e6bf; font-weight: 800; font-size: .95em; white-space: nowrap; }
+.trk .g-lc-pill.g-lc-no { background: var(--r-morbido); color: var(--r-smorto); }
+.trk .g-lc-fino { color: var(--r-smorto); }
+.trk .g-lc-fino a { color: var(--r-testo); }
+.trk .g-lc .g-pips { display: flex; gap: 3px; }
+.trk .g-lc .g-pip { width: .45em; height: .45em; border-radius: 50%; background: #3b4250; }
+.trk .g-lc .g-pip.g-on { background: #f0d49a; }
+@container (max-width: 560px) { .trk .g-lc { grid-template-columns: 1fr auto; } .trk .g-lc-fino { grid-column: 1 / -1; margin-top: .3em; } }
+
+/* ---- Strutture: carte */
+.trk .g-strutture { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17em, 100%), 1fr)); gap: .6em; }
+.trk .g-strutture .g-carta-str { margin: 0; padding: 0; border-radius: 16px; transition: border-color .15s, transform .15s; }
+.trk .g-strutture .g-carta-str:hover { border-color: #5aa9ff; transform: translateY(-2px); }
+.trk .g-strutture .g-carta-str > a { display: flex !important; flex-direction: column; gap: 0; padding: 0 !important; height: 100%; }
+.trk .g-str-tit { display: flex; align-items: baseline; justify-content: space-between; gap: .5em; padding: .6em .8em .4em; font-size: .95em; font-weight: 800; color: var(--r-testo); }
+.trk .g-str-n { font-size: .65em; font-weight: 700; color: var(--r-smorto); white-space: nowrap; }
+.trk .g-str-icone { display: flex; align-items: flex-end; gap: 0; min-height: 3.4em; padding: .3em .8em; background: #262b34; border-top: 1px solid var(--r-bordo); border-bottom: 1px solid var(--r-bordo); overflow: hidden; }
+.trk .g-str-icone .g-spr { height: 2.9em; width: auto; margin-right: -.35em; image-rendering: pixelated; }
+.trk .g-str-info { display: flex; flex-direction: column; gap: .35em; padding: .55em .8em .7em; font-size: .7em; }
+.trk .g-str-info:empty { display: none; }
+.trk .g-str-tl { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .85em; }
+.trk .g-str-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.trk .g-str-chip { padding: .1em .6em; border-radius: 999px; background: var(--r-morbido); border: 1px solid var(--r-bordo); color: var(--r-testo); font-weight: 600; }
+
+/* ---- Strumenti chiave: carte su due colonne, icona in un riquadro, medaglie come pillola */
+.trk .g-box .g-corpo > div[data-g-gruppo] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19em, 100%), 1fr)); gap: .5em; margin-bottom: .6em; }
+.trk .g-box .g-corpo > div[data-g-gruppo] > .g-gruppo-str { grid-column: 1 / -1; margin: .3em 0 0; }
+.trk .g-riga-str { grid-template-columns: 2.6em minmax(0, 1fr); column-gap: .7em; align-items: start; padding: .7em .8em; border: 1px solid var(--r-bordo) !important;
+  border-radius: 12px; background: #1b1e25; }
+.trk .g-riga-str > .g-icona { width: 2.6em; height: 2.6em; border-radius: 10px; background: #2a2f38; }
+.trk .g-riga-str > .g-icona img { max-width: 2em; max-height: 2em; image-rendering: pixelated; }
+.trk .g-str-testo > div:first-child { font-weight: 800; font-size: .9em; }
+.trk .g-riga-str .g-dove { margin-top: .25em; font-size: .75em; line-height: 1.4; }
+.trk .g-riga-str .g-medaglie { margin-top: .45em; font-size: .68em; }
+.trk .g-riga-str .g-medaglie > span:first-child { padding: .1em .6em; border-radius: 999px; background: #1f3d2c; color: #a8e6bf; font-weight: 800; }
+.trk .g-riga-str .g-shots { grid-column: 1 / -1; margin-top: .5em; display: flex; gap: .4em; flex-wrap: wrap; }
+.trk .g-riga-str .g-shot { max-width: 100%; width: 12em; border-radius: 8px; }
+.trk .g-insieme { grid-column: 1 / -1; padding: .7em .8em; border: 1px solid var(--r-bordo) !important; border-radius: 12px; background: #1b1e25; }
+.trk .g-insieme p { font-size: .78em; margin: 0 0 .4em; }
+.trk .g-insieme .g-lista-str { font-size: .8em; }
+
+/* ---- Leggendari e Segreti: carte con immagine grande */
+.trk .g-nota { padding: .6em .9em; border-radius: 12px; background: #262b34; border: 1px solid var(--r-bordo); font-size: .75em; }
+.trk .g-leggendari { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21em, 100%), 1fr)); gap: .6em; }
+.trk .g-leg { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: .8em; align-items: start; margin: 0; padding: .8em; border-radius: 16px;
+  transition: border-color .15s; }
+.trk .g-leg:hover { border-color: #5aa9ff; }
+.trk .g-leg-art { width: 6.2em; height: 6.2em; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #2a2f38; overflow: hidden; }
+.trk .g-leg-art a { display: flex; }
+.trk .g-leg-img { max-width: 5.8em; max-height: 5.8em; object-fit: contain; image-rendering: auto; }
+.trk .g-leg-corpo { min-width: 0; display: flex; flex-direction: column; gap: .4em; }
+.trk .g-leg-testa { display: flex; align-items: center; justify-content: space-between; gap: .5em; }
+.trk .g-leg-nome { font-size: .95em; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trk .g-leg-nome a { color: var(--r-testo); }
+.trk .g-leg-lv { flex: none; padding: .1em .65em; border-radius: 999px; background: #1f3d2c; color: #a8e6bf; font-size: .7em; font-weight: 800; }
+.trk .g-leg-req { display: flex; align-items: center; gap: .5em; font-size: .7em; }
+.trk .g-leg-pill { padding: .1em .65em; border-radius: 999px; background: #45361a; color: #f0d49a; font-weight: 800; }
+.trk .g-leg-req .g-pips { display: flex; gap: 3px; }
+.trk .g-leg-req .g-pip { width: .6em; height: .6em; border-radius: 50%; background: #3b4250; }
+.trk .g-leg-req .g-pip.g-on { background: #f0d49a; }
+.trk .g-leg-fatti { display: flex; flex-direction: column; gap: .3em; padding-top: .4em; border-top: 1px solid rgb(127 127 127 / .14); }
+.trk .g-leg-fatto { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: .5em; font-size: .72em; line-height: 1.4; }
+.trk .g-leg-k { color: var(--r-smorto); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .85em; padding-top: .1em; }
+.trk .g-leg-v a { color: var(--r-testo); text-decoration: underline; text-decoration-color: rgb(127 127 127 / .5); }
+.trk .g-leg-fatto { grid-template-columns: 6.6em minmax(0, 1fr); }
+.trk .g-leg-k { white-space: nowrap; }
+.trk .g-leg-nome { display: flex; align-items: center; gap: .3em; }
+.trk .g-leg-ic { width: 1.6em; height: 1.6em; image-rendering: pixelated; }
+/* foto del luogo in cima a una sezione (es. mercato di Libecciopoli per gli strumenti evolutivi) */
+.trk .g-foto-luogo { display: flex; align-items: center; gap: .9em; margin: 0 0 .7em; padding: .6em; border: 1px solid var(--r-bordo); border-radius: 12px; background: #1b1e25; }
+.trk .g-foto-luogo .g-shot { width: 16em; max-width: 45%; margin: 0; border-radius: 10px; }
+.trk .g-foto-luogo figcaption { font-size: .78em; line-height: 1.45; color: var(--r-testo); }
+@container (max-width: 560px) { .trk .g-foto-luogo { flex-direction: column; align-items: stretch; } .trk .g-foto-luogo .g-shot { max-width: 100%; width: 100%; } }
+/* più foto per un luogo: in fila, didascalia sotto */
+.trk .g-foto-luogo:has(.g-foto-fila) { flex-direction: column; align-items: stretch; }
+.trk .g-foto-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5em; }
+.trk .g-foto-fila .g-shot { width: 100%; max-width: none; aspect-ratio: 4 / 3; object-fit: cover; image-rendering: pixelated; }
+@container (max-width: 560px) { .trk .g-foto-fila { grid-template-columns: 1fr; } }
+
+/* ---- voti delle statistiche (D..S): riquadri come i tipi, stessi colori */
+.trk .g-voto { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; padding: 0 5px; border-radius: 5px;
+  font-size: 11px; font-weight: 800; line-height: 1; color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .6); vertical-align: middle;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 78%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 70%, #000) 100%);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, #000); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 1px 2px rgb(0 0 0 / .35); }
+.trk .g-stat { grid-template-columns: auto 2.4em 26px minmax(3em, 1fr); gap: 7px 10px; font-size: 14px; }
+.trk .g-stat .g-voto { justify-self: center; }
+.trk .g-barra { height: 9px; border-radius: 999px; background: #20242c; box-shadow: inset 0 1px 2px rgb(0 0 0 / .5); overflow: hidden; }
+.trk .g-barra em { border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 65%, #000) 0%, var(--c) 70%, color-mix(in srgb, var(--c) 80%, #fff) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
+.trk .g-stat .g-tot { padding-top: 7px; margin-top: 2px; font-weight: 700; }
+
+/* ---- selvatici: i tipi accanto al nome */
+.trk .g-incontri li { grid-template-columns: 2.4em 1.8em minmax(0, 1fr) 108px auto; }
+.trk .g-col-selv { grid-template-columns: repeat(auto-fill, minmax(min(20em, 100%), 1fr)); }
+.trk .g-inc-tipi { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.trk .g-inc-tipi > * { min-width: 0; }
+.trk .g-inc-tipi > :only-child { grid-column: 1; }
+.trk .g-inc-tipi .tipo { min-width: 0; width: 100%; padding: 1px 2px; font-size: 10px; overflow: hidden; }
+/* sprite grande nella pagina del Pokémon */
+.trk .g-grande:has(.g-hd) { width: 104px; height: 104px; }
+.trk .g-spr.g-hd { width: 96px; height: 96px; image-rendering: pixelated; object-fit: contain; }
+.trk .g-spr.g-hd-ic { image-rendering: auto; object-fit: contain; }
+
+/* ---- Dove trovarlo: mappa di Unima in alto (a destra e ferma sugli schermi larghi) e una riga per luogo */
+.trk .g-dove { padding: 10px; container-type: inline-size; }
+.trk .g-dove-in { display: grid; grid-template-columns: 1fr; grid-template-areas: 'mappa' 'elenco'; gap: 12px; }
+.trk .g-dove-mappa { grid-area: mappa; }
+.trk .g-dove-elenco { grid-area: elenco; display: flex; flex-direction: column; gap: 6px; }
+@container (min-width: 900px) {
+  .trk .g-dove-in:not(.g-senza-mappa) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: 'elenco mappa'; align-items: start; }
+  .trk .g-dove-mappa { position: sticky; top: 8px; }
+}
+.trk .g-dove-riga { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 11px 14px;
+  border-radius: 10px; border-left: 4px solid #3a3f4a; background: #1d2129; font-size: 14px; }
+.trk .g-dove-riga:hover { background: #262c36; }
+.trk .g-dove-riga.g-r-common { border-left-color: #3fd16b; } .trk .g-dove-riga.g-r-uncommon { border-left-color: #c9d65a; }
+.trk .g-dove-riga.g-r-rare { border-left-color: #f2a93b; } .trk .g-dove-riga.g-r-very-rare { border-left-color: #f2643a; }
+.trk .g-dove-luogo { font-weight: 700; min-width: 0; }
+.trk .g-dove-modi { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.trk .g-dove-modo { display: grid; grid-template-columns: auto 3em 6em; gap: 10px; align-items: center; justify-content: end; }
+.trk .g-dove-met { color: var(--r-smorto); font-size: 13px; white-space: nowrap; text-align: right; }
+.trk .g-dove-pct { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.trk .g-dove-pct.g-r-common { color: #a8e6bf; } .trk .g-dove-pct.g-r-uncommon { color: #dbe5a0; }
+.trk .g-dove-pct.g-r-rare { color: #f0d49a; } .trk .g-dove-pct.g-r-very-rare { color: #f5bdb3; }
+.trk .g-dove-lv { color: var(--r-smorto); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trk .g-mappa { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--r-bordo); background: #0d1a2b; }
+.trk .g-mappa img { display: block; width: 100%; height: auto; image-rendering: pixelated; filter: saturate(.85) brightness(.8); }
+.trk .g-mappa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trk .g-mappa-nomi { position: absolute; top: 8px; right: 8px; }
+.trk .g-pin { cursor: pointer; }
+.trk .g-pin .g-pin-alone { fill: transparent; }
+.trk .g-pin .g-pin-punto { fill: rgb(255 255 255 / .18); stroke: rgb(255 255 255 / .55); stroke-width: 3; transition: fill .15s, stroke .15s; }
+.trk .g-pin text { display: none; font: 800 26px system-ui, sans-serif; fill: #fff; stroke: #0b0d12; stroke-width: 7px; paint-order: stroke; pointer-events: none; }
+.trk .g-pin:hover text, .trk .g-pin.g-pin-hover text, .trk .g-pin.g-pin-on text, .trk .g-tutti-nomi .g-pin-c text { display: block; }
+.trk .g-tutti-nomi .g-pin-l:not(.g-pin-on) text { display: none; }
+.trk .g-pin:hover .g-pin-punto { fill: rgb(255 255 255 / .55); stroke: #fff; }
+.trk .g-pin-on .g-pin-punto { fill: #ff3b3b; stroke: #fff; stroke-width: 4; }
+.trk .g-pin-on .g-pin-alone { fill: rgb(255 59 59 / .45); animation: g-pulsa 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.trk .g-pin.g-pin-hover .g-pin-punto { fill: #ffd84a; stroke: #fff; }
+.trk .g-pin.g-pin-hover text { fill: #ffd84a; }
+@keyframes g-pulsa { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .25; transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .trk .g-pin-on .g-pin-alone { animation: none; } }
+.trk .g-dove-mappa { width: 100%; max-width: 680px; justify-self: center; }
+.trk .g-tanti:not(.g-tutti-nomi) .g-pin-on:not(:hover):not(.g-pin-hover) text { display: none; }
+.trk .g-tutti-nomi.g-tanti .g-pin-on.g-pin-l:not(:hover):not(.g-pin-hover) text { display: none; }
+
+/* ---- 0.13.5: pagina del luogo con colonne larghe; nei riquadri stretti i tipi vanno sotto il nome */
+.trk .g-col-luogo { grid-template-columns: repeat(auto-fill, minmax(min(26em, 100%), 1fr)); }
+.trk .g-box:has(> .g-metodo), .trk .g-box:has(.g-incontri) { container-type: inline-size; }
+@container (max-width: 25em) {
+  .trk .g-incontri li { grid-template-columns: 2.4em 1.8em minmax(0, 1fr) auto; row-gap: 3px; }
+  .trk .g-incontri li .g-inc-tipi { grid-row: 2; grid-column: 3 / -1; width: min(108px, 100%); }
+  .trk .g-incontri li .g-odds, .trk .g-incontri li .g-icona { grid-row: 1 / span 2; align-self: center; }
+}
+/* due mappe (Unima e Johto) una sotto l'altra */
+.trk .g-dove-mappa { display: grid; gap: 10px; align-content: start; }
+
+/* ---- 0.13.9: dove sei (fuori lotta, al posto dell'avversario) */
+.trk .g-pin-qui .g-pin-punto { fill: #ff3b3b; stroke: #fff; stroke-width: 5; }
+.trk .g-pin-qui .g-pin-alone { fill: rgb(255 59 59 / .5); }
+.trk .g-pin-qui text, .trk .g-tanti .g-pin-qui text { display: block !important; font-size: 30px; }

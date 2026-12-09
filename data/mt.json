@@ -1,0 +1,510 @@
+{
+"nota": "Dove si trovano le MT/MN in Pokémon Nero 2 / Bianco 2 (fonte: PokémonDB). Valgono per le MT che Boundless Black 2 non ha cambiato.",
+"voci": {
+"TM01": {
+"mossa": "Hone Claws",
+"en": "Victory Road (entrance area, east)",
+"it": "Via Vittoria (zona d'ingresso, est)"
+},
+"TM02": {
+"mossa": "Dragon Claw",
+"en": "Dragonspiral Tower (5F)",
+"it": "Torre Dragospira (5° piano)"
+},
+"TM03": {
+"mossa": "Psyshock",
+"en": "Giant Chasm (plains, west)",
+"it": "Fossa Gigante (pianura, ovest)"
+},
+"TM04": {
+"mossa": "Calm Mind",
+"en": "Striaton City PokéMart ($80,000)",
+"it": "Pokémon Market di Levantopoli (80.000 $)"
+},
+"TM05": {
+"mossa": "Roar",
+"en": "Route 23 (2F, southwest)",
+"it": "Percorso 23 (2° piano, sud-ovest)"
+},
+"TM06": {
+"mossa": "Toxic",
+"en": "Seaside Cave (1F, north)",
+"it": "Grotta Costiera (1° piano, nord)"
+},
+"TM07": {
+"mossa": "Hail",
+"en": "Mistralton City PokéMart ($50,000)",
+"it": "Pokémon Market di Ponentopoli (50.000 $)"
+},
+"TM08": {
+"mossa": "Bulk Up",
+"en": "Striaton City PokéMart ($80,000)",
+"it": "Pokémon Market di Levantopoli (80.000 $)"
+},
+"TM09": {
+"mossa": "Venoshock",
+"en": "Virbank City Gym (defeat Roxie)",
+"it": "Palestra di Zondopoli (battendo Velia)"
+},
+"TM10": {
+"mossa": "Hidden Power",
+"en": "Pokémon World Tournament (18 BP)",
+"it": "Pokémon World Tournament (18 PL)"
+},
+"TM11": {
+"mossa": "Sunny Day",
+"en": "Mistralton City PokéMart ($50,000)",
+"it": "Pokémon Market di Ponentopoli (50.000 $)"
+},
+"TM12": {
+"mossa": "Taunt",
+"en": "Route 23 (2F, south, after the block puzzle)",
+"it": "Percorso 23 (2° piano, sud, dopo l'enigma dei massi)"
+},
+"TM13": {
+"mossa": "Ice Beam",
+"en": "Giant Chasm (cave 1F, northeast)",
+"it": "Fossa Gigante (grotta 1° piano, nord-est)"
+},
+"TM14": {
+"mossa": "Blizzard",
+"en": "Lacunosa Town PokéMart ($70,000)",
+"it": "Pokémon Market di Fortebrezza (70.000 $)"
+},
+"TM15": {
+"mossa": "Hyper Beam",
+"en": "Route 9, Shopping Mall Nine ($90,000)",
+"it": "Percorso 9, Centro Commerciale Nove (90.000 $)"
+},
+"TM16": {
+"mossa": "Light Screen",
+"en": "Nimbasa City PokéMart ($30,000)",
+"it": "Pokémon Market di Sciroccopoli (30.000 $)"
+},
+"TM17": {
+"mossa": "Protect",
+"en": "Pokémon World Tournament (6 BP)",
+"it": "Pokémon World Tournament (6 PL)"
+},
+"TM18": {
+"mossa": "Rain Dance",
+"en": "Mistralton City PokéMart ($50,000)",
+"it": "Pokémon Market di Ponentopoli (50.000 $)"
+},
+"TM19": {
+"mossa": "Telekinesis",
+"en": "Route 18 (southwest)",
+"it": "Percorso 18 (sud-ovest)"
+},
+"TM20": {
+"mossa": "Safeguard",
+"en": "Pokémon World Tournament (6 BP)",
+"it": "Pokémon World Tournament (6 PL)"
+},
+"TM21": {
+"mossa": "Frustration",
+"en": "Floccesy Ranch (after finding Herdier)",
+"it": "Fattoria di Venturia (dopo aver ritrovato Herdier)"
+},
+"TM22": {
+"mossa": "Solar Beam",
+"en": "Pinwheel Forest (east)",
+"it": "Bosco Girandola (est)"
+},
+"TM23": {
+"mossa": "Smack Down",
+"en": "Pokémon World Tournament (18 BP)",
+"it": "Pokémon World Tournament (18 PL)"
+},
+"TM24": {
+"mossa": "Thunderbolt",
+"en": "Victory Road (final cave, after defeating Hugh)",
+"it": "Via Vittoria (ultima grotta, dopo aver battuto Toni)"
+},
+"TM25": {
+"mossa": "Thunder",
+"en": "Lacunosa Town PokéMart ($70,000)",
+"it": "Pokémon Market di Fortebrezza (70.000 $)"
+},
+"TM26": {
+"mossa": "Earthquake",
+"en": "Route 15 (southeast)",
+"it": "Percorso 15 (sud-est)"
+},
+"TM27": {
+"mossa": "Return",
+"en": "Aspertia City (outside the Gym, after defeating Cheren)",
+"it": "Alisopoli (fuori dalla Palestra, dopo aver battuto Komor)"
+},
+"TM28": {
+"mossa": "Dig",
+"en": "Route 4 (northwest)",
+"it": "Percorso 4 (nord-ovest)"
+},
+"TM29": {
+"mossa": "Psychic",
+"en": "Route 13 (southeast)",
+"it": "Percorso 13 (sud-est)"
+},
+"TM30": {
+"mossa": "Shadow Ball",
+"en": "Reversal Mountain (east, behind the Strange House)",
+"it": "Monte Antipodi (est, dietro la Casa Bizzarra)"
+},
+"TM31": {
+"mossa": "Brick Break",
+"en": "Pokémon World Tournament (12 BP)",
+"it": "Pokémon World Tournament (12 PL)"
+},
+"TM32": {
+"mossa": "Double Team",
+"en": "Pokémon World Tournament (6 BP)",
+"it": "Pokémon World Tournament (6 PL)"
+},
+"TM33": {
+"mossa": "Reflect",
+"en": "Nimbasa City PokéMart ($30,000)",
+"it": "Pokémon Market di Sciroccopoli (30.000 $)"
+},
+"TM34": {
+"mossa": "Sludge Wave",
+"en": "Pokémon World Tournament (24 BP)",
+"it": "Pokémon World Tournament (24 PL)"
+},
+"TM35": {
+"mossa": "Flamethrower",
+"en": "Route 23 (house, east)",
+"it": "Percorso 23 (casa, est)"
+},
+"TM36": {
+"mossa": "Sludge Bomb",
+"en": "Route 8 (southwest)",
+"it": "Percorso 8 (sud-ovest)"
+},
+"TM37": {
+"mossa": "Sandstorm",
+"en": "Mistralton City PokéMart ($50,000)",
+"it": "Pokémon Market di Ponentopoli (50.000 $)"
+},
+"TM38": {
+"mossa": "Fire Blast",
+"en": "Lacunosa Town PokéMart ($70,000)",
+"it": "Pokémon Market di Fortebrezza (70.000 $)"
+},
+"TM39": {
+"mossa": "Rock Tomb",
+"en": "Relic Castle (B1F)",
+"it": "Castello Sepolto (piano -1)"
+},
+"TM40": {
+"mossa": "Aerial Ace",
+"en": "Mistralton City (runway, southwest, after defeating Skyla)",
+"it": "Ponentopoli (pista, sud-ovest, dopo aver battuto Anemone)"
+},
+"TM41": {
+"mossa": "Torment",
+"en": "Castelia Sewers (southeast, spring/summer only)",
+"it": "Fogne di Austropoli (sud-est, solo primavera/estate)"
+},
+"TM42": {
+"mossa": "Facade",
+"en": "Marine Tube (Humilau City end)",
+"it": "Tunnel Marino (lato Grecalopoli)"
+},
+"TM43": {
+"mossa": "Flame Charge",
+"en": "Tubeline Bridge (defeat the Battle Girl)",
+"it": "Ponte Propulsione (battendo la Lottatrice)"
+},
+"TM44": {
+"mossa": "Rest",
+"en": "Castelia City (Game Freak building, 11F)",
+"it": "Austropoli (palazzo di Game Freak, 11° piano)"
+},
+"TM45": {
+"mossa": "Attract",
+"en": "Castelia City (North Street building, 47F)",
+"it": "Austropoli (palazzo di Via Nord, 47° piano)"
+},
+"TM46": {
+"mossa": "Thief",
+"en": "Virbank Complex (far southeast)",
+"it": "Cantiere Zondopoli (in fondo a sud-est)"
+},
+"TM47": {
+"mossa": "Low Sweep",
+"en": "Wellspring Cave (B1F, center)",
+"it": "Falda Sotterranea (piano -1, centro)"
+},
+"TM48": {
+"mossa": "Round",
+"en": "Pokémon World Tournament (18 BP)",
+"it": "Pokémon World Tournament (18 PL)"
+},
+"TM49": {
+"mossa": "Echoed Voice",
+"en": "Nimbasa City (Musical Theater)",
+"it": "Sciroccopoli (Teatro dei Musical)"
+},
+"TM50": {
+"mossa": "Overheat",
+"en": "N's Castle (1F, east)",
+"it": "Palazzo di N (1° piano, est)"
+},
+"TM51": {
+"mossa": "Ally Switch",
+"en": "Pokémon World Tournament (24 BP)",
+"it": "Pokémon World Tournament (24 PL)"
+},
+"TM52": {
+"mossa": "Focus Blast",
+"en": "Wellspring Cave (B1F, north)",
+"it": "Falda Sotterranea (piano -1, nord)"
+},
+"TM53": {
+"mossa": "Energy Ball",
+"en": "Aspertia City (southeast)",
+"it": "Alisopoli (sud-est)"
+},
+"TM54": {
+"mossa": "False Swipe",
+"en": "Reversal Mountain (from the Scientist in the northeast, after seeing all the Pokémon of the cave)",
+"it": "Monte Antipodi (dallo Scienziato a nord-est, dopo aver visto tutti i Pokémon della grotta)"
+},
+"TM55": {
+"mossa": "Scald",
+"en": "Humilau City Gym (defeat Marlon)",
+"it": "Palestra di Grecalopoli (battendo Ciprian)"
+},
+"TM56": {
+"mossa": "Fling",
+"en": "Route 6 (above the Weather Institute)",
+"it": "Percorso 6 (sopra l'Istituto Meteorologico)"
+},
+"TM57": {
+"mossa": "Charge Beam",
+"en": "Lentimas Town (from a girl in the southwest)",
+"it": "Poggiovento (da una ragazza a sud-ovest)"
+},
+"TM58": {
+"mossa": "Sky Drop",
+"en": "Mistralton City (runway, east)",
+"it": "Ponentopoli (pista, est)"
+},
+"TM59": {
+"mossa": "Incinerate",
+"en": "Pokémon World Tournament (6 BP)",
+"it": "Pokémon World Tournament (6 PL)"
+},
+"TM60": {
+"mossa": "Quash",
+"en": "Pokémon World Tournament (24 BP)",
+"it": "Pokémon World Tournament (24 PL)"
+},
+"TM61": {
+"mossa": "Will-O-Wisp",
+"en": "Celestial Tower (3F)",
+"it": "Torre Cielo (3° piano)"
+},
+"TM62": {
+"mossa": "Acrobatics",
+"en": "Mistralton City Gym (defeat Skyla)",
+"it": "Palestra di Ponentopoli (battendo Anemone)"
+},
+"TM63": {
+"mossa": "Embargo",
+"en": "Driftveil City Market (left side of the entrance)",
+"it": "Mercato di Libecciopoli (a sinistra dell'ingresso)"
+},
+"TM64": {
+"mossa": "Explosion",
+"en": "Pokémon World Tournament (24 BP)",
+"it": "Pokémon World Tournament (24 PL)"
+},
+"TM65": {
+"mossa": "Shadow Claw",
+"en": "Celestial Tower (4F)",
+"it": "Torre Cielo (4° piano)"
+},
+"TM66": {
+"mossa": "Payback",
+"en": "Route 16 (northeast, behind the fence)",
+"it": "Percorso 16 (nord-est, dietro la recinzione)"
+},
+"TM67": {
+"mossa": "Retaliate",
+"en": "Plasma Frigate (1F, south)",
+"it": "Fregata Plasma (1° piano, sud)"
+},
+"TM68": {
+"mossa": "Giga Impact",
+"en": "Route 9, Shopping Mall Nine ($90,000)",
+"it": "Percorso 9, Centro Commerciale Nove (90.000 $)"
+},
+"TM69": {
+"mossa": "Rock Polish",
+"en": "Reversal Mountain (east)",
+"it": "Monte Antipodi (est)"
+},
+"TM70": {
+"mossa": "Flash",
+"en": "Castelia City (Narrow Street, from the person behind the dumpster)",
+"it": "Austropoli (Vicolo Stretto, dalla persona dietro il cassonetto)"
+},
+"TM71": {
+"mossa": "Stone Edge",
+"en": "Twist Mountain (B1F, near the icy rock)",
+"it": "Monte Vite (piano -1, vicino alla roccia ghiacciata)"
+},
+"TM72": {
+"mossa": "Volt Switch",
+"en": "Nimbasa City Gym (defeat Elesa)",
+"it": "Palestra di Sciroccopoli (battendo Camelia)"
+},
+"TM73": {
+"mossa": "Thunder Wave",
+"en": "Nimbasa City PokéMart ($10,000)",
+"it": "Pokémon Market di Sciroccopoli (10.000 $)"
+},
+"TM74": {
+"mossa": "Gyro Ball",
+"en": "Nimbasa City PokéMart ($10,000)",
+"it": "Pokémon Market di Sciroccopoli (10.000 $)"
+},
+"TM75": {
+"mossa": "Swords Dance",
+"en": "Pokémon World Tournament (18 BP)",
+"it": "Pokémon World Tournament (18 PL)"
+},
+"TM76": {
+"mossa": "Struggle Bug",
+"en": "Castelia City Gym (defeat Burgh)",
+"it": "Palestra di Austropoli (battendo Artemisio)"
+},
+"TM77": {
+"mossa": "Psych Up",
+"en": "Pokémon World Tournament (24 BP)",
+"it": "Pokémon World Tournament (24 PL)"
+},
+"TM78": {
+"mossa": "Bulldoze",
+"en": "Driftveil City Gym (defeat Clay)",
+"it": "Palestra di Libecciopoli (battendo Rafan)"
+},
+"TM79": {
+"mossa": "Frost Breath",
+"en": "Pokémon World Tournament (12 BP)",
+"it": "Pokémon World Tournament (12 PL)"
+},
+"TM80": {
+"mossa": "Rock Slide",
+"en": "Mistralton Cave (Guidance Chamber, northeast)",
+"it": "Cava Ponentopoli (Sala della Guida, nord-est)"
+},
+"TM81": {
+"mossa": "X-Scissor",
+"en": "Route 7 (east)",
+"it": "Percorso 7 (est)"
+},
+"TM82": {
+"mossa": "Dragon Tail",
+"en": "Opelucid City Gym (defeat Drayden)",
+"it": "Palestra di Boreduopoli (battendo Aristide)"
+},
+"TM83": {
+"mossa": "Work Up",
+"en": "Aspertia City Gym (defeat Cheren)",
+"it": "Palestra di Alisopoli (battendo Komor)"
+},
+"TM84": {
+"mossa": "Poison Jab",
+"en": "Moor of Icirrus (southwest)",
+"it": "Palude Mistralopoli (sud-ovest)"
+},
+"TM85": {
+"mossa": "Dream Eater",
+"en": "Dreamyard (1F, center, behind the wall)",
+"it": "Cantiere dei Sogni (1° piano, centro, dietro il muro)"
+},
+"TM86": {
+"mossa": "Grass Knot",
+"en": "Pinwheel Forest (northwest)",
+"it": "Bosco Girandola (nord-ovest)"
+},
+"TM87": {
+"mossa": "Swagger",
+"en": "Pokémon World Tournament (18 BP)",
+"it": "Pokémon World Tournament (18 PL)"
+},
+"TM88": {
+"mossa": "Pluck",
+"en": "Pokémon World Tournament (18 BP)",
+"it": "Pokémon World Tournament (18 PL)"
+},
+"TM89": {
+"mossa": "U-turn",
+"en": "Pokémon World Tournament (12 BP)",
+"it": "Pokémon World Tournament (12 PL)"
+},
+"TM90": {
+"mossa": "Substitute",
+"en": "Twist Mountain (2F, west)",
+"it": "Monte Vite (2° piano, ovest)"
+},
+"TM91": {
+"mossa": "Flash Cannon",
+"en": "Twist Mountain (2F, west)",
+"it": "Monte Vite (2° piano, ovest)"
+},
+"TM92": {
+"mossa": "Trick Room",
+"en": "Abundant Shrine (north)",
+"it": "Tempio Abbondanza (nord)"
+},
+"TM93": {
+"mossa": "Wild Charge",
+"en": "Victory Road (cave 1F)",
+"it": "Via Vittoria (grotta, 1° piano)"
+},
+"TM94": {
+"mossa": "Rock Smash",
+"en": "Virbank Complex (from the foreman in the north, after defeating his three workers)",
+"it": "Cantiere Zondopoli (dal capocantiere a nord, dopo aver battuto i suoi tre operai)"
+},
+"TM95": {
+"mossa": "Snarl",
+"en": "Lostlorn Forest (northwest)",
+"it": "Bosco Smarrimento (nord-ovest)"
+},
+"HM01": {
+"mossa": "Cut",
+"en": "Virbank City (from Roxie)",
+"it": "Zondopoli (da Velia)"
+},
+"HM02": {
+"mossa": "Fly",
+"en": "Route 5 (from Bianca)",
+"it": "Percorso 5 (da Belle)"
+},
+"HM03": {
+"mossa": "Surf",
+"en": "Route 6 (from Cheren)",
+"it": "Percorso 6 (da Komor)"
+},
+"HM04": {
+"mossa": "Strength",
+"en": "Castelia Sewers (from Hugh)",
+"it": "Fogne di Austropoli (da Toni)"
+},
+"HM05": {
+"mossa": "Waterfall",
+"en": "Victory Road (from N)",
+"it": "Via Vittoria (da N)"
+},
+"HM06": {
+"mossa": "Dive",
+"en": "Undella Town (from Hugh, after the Elite Four)",
+"it": "Spiraria (da Toni, dopo i Superquattro)"
+}
+}
+}

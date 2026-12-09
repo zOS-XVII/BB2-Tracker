@@ -1,0 +1,9 @@
+node_modules/
+*.nds
+*.sav
+*.state
+.DS_Store
+Thumbs.db
+ponte/bin/
+ponte/obj/
+ponte/dist/

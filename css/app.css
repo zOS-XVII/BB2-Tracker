@@ -1,0 +1,530 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0f; --card: #1f232b; --ink: #e6e8ec; --muted: #9aa3b2; --line: #2e3440; --soft: #262b34;
+  --accent: #5aa9ff; --fill: #2b6cd4; --ok: #7bd88f; --ko: #ff8a8a; --warn: #f0d49a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.piccolo { font-size: 13px; }
+.ok { color: var(--ok); }
+.ko { color: var(--ko); }
+.avviso { color: var(--warn); }
+code { font-size: 13px; background: var(--soft); padding: 1px 6px; border-radius: 6px; }
+
+.testa { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.testa h1 { margin: 0; font-size: 1.4rem; }
+.testa p { margin: 0; color: var(--muted); font-size: 14px; }
+.lingua { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.lingua button { font: inherit; font-weight: 700; font-size: 13px; border: 0; border-radius: 999px; padding: 5px 12px; background: none; color: var(--muted); cursor: pointer; }
+.lingua button[aria-pressed='true'] { background: var(--fill); color: #fff; }
+
+main { padding: 18px 20px; max-width: 1400px; margin: 0 auto; }
+.carta { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.carta h3 { margin: 0 0 10px; font-size: 16px; }
+.btn { font: inherit; font-weight: 700; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; background: var(--soft); color: var(--ink); cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.primario { background: var(--fill); border-color: var(--fill); color: #fff; }
+.btn.piccolo { font-size: 12px; padding: 5px 10px; }
+
+.scelta { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.zona {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  min-height: 260px; padding: 24px; border: 2px dashed var(--line); border-radius: 16px; background: var(--card); cursor: pointer;
+}
+.zona:hover, .zona.sopra { border-color: var(--accent); background: #232a36; }
+.zona .icona { font-size: 42px; }
+.zona b { font-size: 18px; }
+.zona span { color: var(--muted); max-width: 460px; }
+.recenti { list-style: none; margin: 0; padding: 0; }
+.recenti li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.recenti li:first-child { border-top: 0; }
+.recenti li span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.recenti li span b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recenti li small { color: var(--muted); }
+
+.gioco-e-pannello { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.gioco-e-pannello:has(.schermo[hidden]) { display: block; }
+.schermo { background: #000; border: 1px solid var(--line); border-radius: 12px; overflow: visible; }
+.schermo #gioco { width: 100%; height: calc(100vh - 150px); min-height: 420px; background: #000; border-radius: 0 0 12px 12px; overflow: hidden; }
+body.senza-pannello .gioco-e-pannello { grid-template-columns: 1fr; }
+
+/* la barra di EmulatorJS è sostituita dal nostro menu */
+#gioco .ejs_menu_bar, #gioco .ejs_menu_bar_hidden { display: none !important; }
+#gioco canvas { image-rendering: pixelated; }
+body.filtro-morbido #gioco canvas { image-rendering: auto; }
+
+/* ---- barra dei menu stile melonDS */
+.menu-barra { display: flex; gap: 2px; padding: 3px 6px; background: #202020; border-bottom: 1px solid #333; border-radius: 12px 12px 0 0; position: relative; z-index: 30; user-select: none; }
+.menu-box { position: relative; }
+.menu-titolo { font: inherit; font-size: 14px; color: #e6e6e6; background: none; border: 0; padding: 5px 10px; border-radius: 4px; cursor: default; }
+.menu-titolo:hover, .menu-titolo.on { background: #3a3a3a; }
+.menu-tendina { position: absolute; top: 100%; left: 0; min-width: 240px; margin: 2px 0 0; padding: 4px; list-style: none;
+  background: #2b2b2b; border: 1px solid #444; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.5); font-size: 14px; }
+.menu-tendina.sub { top: -5px; left: 100%; margin: 0 0 0 2px; }
+.menu-tendina li { position: relative; display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: center;
+  padding: 5px 10px 5px 6px; border-radius: 4px; color: #e6e6e6; white-space: nowrap; cursor: default; }
+.menu-tendina li:hover:not(.off):not(.sep) { background: var(--fill); color: #fff; }
+.menu-tendina li.off { color: #777; }
+.menu-tendina li.sep { display: block; height: 1px; padding: 0; margin: 4px 6px; background: #444; }
+.menu-tendina .spunta { text-align: center; font-weight: 700; }
+.menu-tendina .tasto { color: #9a9a9a; font-size: 12px; padding-left: 18px; }
+.menu-tendina li:hover:not(.off) .tasto { color: #dbe8ff; }
+
+/* ---- finestre di dialogo */
+.dialogo-sfondo { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 100; padding: 16px; }
+.dialogo { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.dialogo.largo { width: min(760px, 100%); }
+.dialogo header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); }
+.dialogo .chiudi { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; }
+.dialogo .corpo { padding: 14px 16px 18px; }
+.dialogo h4 { margin: 18px 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.dialogo-piede { display: flex; justify-content: flex-end; margin-top: 10px; }
+.tab-sc { border-collapse: collapse; font-size: 14px; }
+.tab-sc td { padding: 4px 14px 4px 0; }
+kbd { font: 12px/1 ui-monospace, monospace; background: var(--soft); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 3px 6px; white-space: nowrap; }
+
+/* ---- mappa dei tasti a forma di DS */
+.ds-mappa { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ds-mappa .spalle { display: flex; justify-content: space-between; width: 100%; max-width: 620px; }
+.ds-corpo { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; width: 100%; max-width: 620px; }
+.ds-schermi { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: #c9c9c9; border-radius: 12px; }
+.ds-schermi i { display: block; width: 130px; height: 90px; background: #1a1a1a; border-radius: 4px; }
+.croce, .abxy { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.croce .riga, .abxy .riga { display: flex; gap: 40px; }
+.ds-mappa .start { display: flex; gap: 20px; }
+.tasto-ds { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; min-width: 78px; }
+.tasto-ds span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.tasto-ds .btn { width: 100%; }
+.tasto-ds .btn.attesa { background: var(--fill); color: #fff; }
+@media (max-width: 640px) { .ds-schermi { display: none; } .ds-corpo { grid-template-columns: 1fr 1fr; } }
+.pannello { position: sticky; top: 12px; }
+.info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; font-size: 14px; }
+.info dt { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.info dt:first-child { margin-top: 0; }
+.info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.info small { color: var(--muted); }
+#confronto { margin-top: 10px; font-size: 14px; }
+#confronto h4 { margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+.diversi { margin: 0; padding-left: 18px; font-size: 13px; }
+
+.piede { border-top: 1px solid var(--line); padding: 14px 20px 24px; color: var(--muted); font-size: 13px; text-align: center; }
+.piede p { margin: 4px 0; }
+
+@media (max-width: 900px) {
+  .scelta, .gioco-e-pannello { grid-template-columns: 1fr; }
+  .pannello { position: static; }
+}
+
+/* avvio automatico: il browser vuole un clic prima di far partire l'audio (e l'emulatore) */
+#gioco { position: relative; }
+.velo { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(0,0,0,.6); color: #fff; border: 0; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.velo span { width: 72px; height: 72px; border-radius: 50%; background: var(--fill); display: grid; place-items: center; font-size: 30px; }
+
+/* ---- messaggi a schermo stile melonDS: testo arcobaleno con contorno, in alto a sinistra */
+.osd { position: absolute; top: 8px; left: 10px; z-index: 15; display: flex; flex-direction: column; gap: 2px; pointer-events: none;
+  font: 700 15px/1.25 ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace; letter-spacing: .02em; }
+.osd-riga { white-space: nowrap; opacity: 1; transition: opacity .4s; animation: osd-entra .15s ease-out;
+  text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+.osd-riga.via { opacity: 0; }
+.osd-riga .volte { color: #fff; }
+@keyframes osd-entra { from { transform: translateX(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.osd-fps { position: absolute; top: 8px; right: 10px; z-index: 15; pointer-events: none; color: #7bd88f;
+  font: 700 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000; }
+.osd-fps.basso { color: #ff8a8a; }
+
+/* ---- modalità melonDS */
+.scelta .carta-melon { grid-column: 1 / -1; }
+.passi { margin: 8px 0 14px; padding-left: 22px; line-height: 1.9; }
+body.modo-melon .gioco-e-pannello { display: block; }
+
+/* ---- pagina: il tracker è la cosa principale, lo stato tecnico è una riga piccola con i dettagli a scomparsa */
+body.modo-melon .pannello { position: static; max-width: 1840px; margin: 0 auto; }
+body.modo-melon main { max-width: 1880px; }
+.carta.tracker { padding: 0; background: transparent; border: 0; margin-bottom: 8px; }
+.stato-breve { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 2px 6px; font-size: 12px; color: var(--muted); }
+.stato-breve #breve { display: contents; }
+.stato-breve .sep { opacity: .5; }
+.stato-breve .btn.piccolo { font-size: 11px; padding: 3px 8px; border-radius: 7px; }
+.stato-breve #btn-copia { margin-left: auto; }
+.tecnico > summary { cursor: pointer; font-size: 12px; color: var(--muted); margin: 2px 2px 8px; user-select: none; }
+.tecnico .carta { padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; font-size: 13px; }
+.tecnico .carta h3 { font-size: 13px; margin-bottom: 6px; }
+.tecnico .info { font-size: 12px; }
+.tecnico .info dt { font-size: 11px; margin-top: 3px; }
+.tecnico .btn { font-size: 12px; padding: 5px 10px; }
+.tecnico #confronto { font-size: 12px; }
+
+/* ---- tracker: riquadri nello stile della documentazione di Boundless Black 2 (carattere di sistema, grigio scuro,
+   blu per ciò che è scelto); l'idea della scheda viene dai tracker IronMON, il disegno è nostro */
+#tracker { container-type: inline-size; }
+.trk {
+  --p: 1px;
+  --r-bg: #1f232b; --r-bordo: #2e3440; --r-testa: #262b35; --r-testo: #e6e8ec; --r-giallo: #f0d49a; --r-verde: #3fb862;
+  --r-rosso: #e04848; --r-smorto: #9aa3b2; --r-linea: 1px; --r-blu: #2b6cd4; --r-accento: #5aa9ff; --r-morbido: #262b34;
+  font: 16px/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--r-testo);
+}
+.trk button, .trk input, .trk textarea { font: inherit; color: inherit; }
+.trk .smorto { color: var(--r-smorto); }
+.trk .giallo, .trk .giallo .vl { color: var(--r-giallo); }
+.trk .su { color: var(--r-verde); }
+.trk .giu { color: var(--r-rosso); }
+
+/* collegamenti tipo wiki: tutto è cliccabile */
+.trk a.vl { color: inherit; text-decoration: none; cursor: pointer; }
+.trk a.vl:hover { color: var(--r-accento); text-decoration: underline; text-underline-offset: 2px; }
+.trk a.vl-tipo:hover { text-decoration: none; filter: brightness(1.15); }
+
+.trk .r { background: var(--r-bg); border: 1px solid var(--r-bordo); border-radius: 16px; overflow: hidden; }
+.trk .vuoto { padding: 14px 18px; border: 1px solid var(--r-bordo); border-radius: 16px; background: var(--r-bg); color: var(--r-smorto); font-size: 14px; }
+
+/* schede in alto: come le schede della documentazione (quella scelta in blu) */
+.trk .trk-schede { display: flex; gap: 4px; margin-bottom: 12px; padding: 4px; background: var(--r-bg); border: 1px solid var(--r-bordo); border-radius: 12px; }
+.trk .trk-schede button { flex: 1 1 0; padding: 7px 10px; border: 0; border-radius: 9px; background: none; font-weight: 700; font-size: 14px; opacity: .8; cursor: pointer; white-space: nowrap; }
+.trk .trk-schede button:hover { opacity: 1; }
+.trk .trk-schede button.attiva { background: var(--r-blu); color: #fff; opacity: 1; }
+.trk .trk-schede .solo-lotta { display: none; }
+.trk.in-lotta .trk-schede .solo-lotta { display: block; }
+
+/* scheda del Pokémon */
+.trk .r-alto { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.trk .r-sx { border-right: 1px solid var(--r-bordo); display: flex; flex-direction: column; min-width: 0; }
+.trk .r-id { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; padding: 12px 16px; flex: 1 1 auto; }
+.trk .r-spr { grid-column: 1; grid-row: 1; display: flex; justify-content: center; align-items: center; height: 96px; background: #2a2f38; border-radius: 12px; }
+.trk .r-spr.cliccabile { cursor: pointer; }
+.trk .r-spr.cliccabile:hover { background: #313744; }
+.trk .r-tipi { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; cursor: pointer; align-self: start; }
+.trk .r-testo { grid-column: 2; grid-row: 1 / 3; min-width: 0; font-size: 15px; }
+.trk .r-testo > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trk .r-nome { font-size: 22px; font-weight: 800; letter-spacing: .01em; }
+.trk .num { font-size: 13px; font-weight: 700; color: var(--r-smorto); }
+.trk .spr { image-rendering: pixelated; object-fit: contain; display: inline-block; flex: none; }
+.trk .spr.grande { width: 96px; height: 96px; }
+.trk .spr.mini { width: 28px; height: 28px; vertical-align: middle; }
+.trk .tipo { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--c); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .02em;
+  white-space: nowrap; text-shadow: 0 1px 0 rgb(0 0 0 / .25); }
+.trk .tag { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #1f3d2c; color: #a8e6bf; vertical-align: middle; }
+
+/* barre PS / EXP */
+.trk .hp { display: flex; align-items: center; gap: 6px; max-width: 220px; margin: 3px 0; }
+.trk .hp-et { flex: none; width: 26px; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--r-smorto); }
+.trk .barre { flex: 1 1 auto; display: block; height: 6px; border-radius: 999px; background: #2a2f38; overflow: hidden; }
+.trk .barre i { display: block; height: 100%; border-radius: 999px; }
+.trk .hp.esp .barre { height: 4px; }
+.trk .hp.esp .barre i { background: var(--r-accento); }
+
+.trk .r-mezzo { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 16px; border-top: 1px solid var(--r-bordo); font-size: 14px; }
+.trk .r-deb { padding: 8px 16px; border-top: 1px solid var(--r-bordo); font-size: 14px; }
+.trk .deb { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.trk .deb b { flex: none; width: 30px; font-weight: 800; }
+.trk .deb > span { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.trk .r-stat { padding: 12px 18px; min-width: 150px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.trk .st { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.trk .st span { font-weight: 700; }
+.trk .st b { font-weight: 800; }
+.trk .st sup { font-size: 11px; }
+.trk .stadio { font-size: 11px; font-weight: 800; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #262b34; white-space: nowrap; }
+.trk .stadio.su { background: #1f3d2c; }
+.trk .stadio.giu { background: #4a2422; }
+.trk .nat-eff { font-size: 12px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+.trk .st.piu { color: var(--r-verde); }
+.trk .st.meno { color: var(--r-rosso); }
+.trk .st.bst { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--r-bordo); color: var(--r-smorto); }
+.trk .casella { width: 22px; height: 22px; padding: 0; border: 1px solid #3b4250; border-radius: 6px; background: #2a2f38; font-weight: 800; cursor: pointer; }
+.trk .casella:hover { border-color: var(--r-smorto); }
+.trk .casella.piu { color: var(--r-verde); background: #1f3d2c; }
+.trk .casella.meno { color: var(--r-rosso); background: #4a2422; }
+.trk .note { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--r-giallo) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trk .palle { display: flex; gap: 5px; align-items: center; }
+.trk .ball { display: block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid #000;
+  background: radial-gradient(circle, #fff 0 22%, #000 23% 32%, transparent 33%), linear-gradient(#e64545 0 46%, #000 46% 56%, #f4f4f4 56%); }
+.trk .ball.ko { filter: grayscale(1) brightness(.45); }
+.trk .ball.qui { outline: 2px solid var(--r-accento); outline-offset: 1px; }
+.trk .r-note { display: flex; gap: 8px; align-items: flex-start; padding: 10px 16px; border-top: 1px solid var(--r-bordo); }
+.trk .r-note textarea { flex: 1; min-width: 0; resize: vertical; background: #15171c; color: var(--r-testo); border: 1px solid var(--r-bordo); border-radius: 10px; font-size: 14px; padding: 8px; }
+.trk .r-note button { font-size: 13px; font-weight: 700; padding: 6px 12px; background: var(--r-morbido); border: 1px solid var(--r-bordo); border-radius: 9px; cursor: pointer; }
+
+/* mosse */
+.trk .mv { display: grid; grid-template-columns: 18px minmax(0, 1fr) 18px 44px 48px 48px; align-items: center; column-gap: 8px; padding: 4px 16px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.trk .mv > .vl { min-width: 0; overflow: hidden; }
+.trk .mv-testa { background: var(--r-testa); border-top: 1px solid var(--r-bordo); border-bottom: 1px solid var(--r-bordo); padding: 8px 16px;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--r-smorto); }
+.trk .mv-tit { grid-column: 1 / 4; color: #f2f4f7; font-size: 13px; }
+.trk .r-mosse { padding: 6px 0; }
+.trk .r-mosse:empty { min-height: 12px; }
+.trk .r-mosse .mv:not(:first-child) { border-top: 1px solid rgb(127 127 127 / .12); }
+.trk .mv-nome { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.trk .n { text-align: right; }
+.trk .n.stab { color: var(--r-verde); font-weight: 800; }
+.trk .ic { width: 16px; height: 16px; display: block; }
+.trk .eff .ic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.trk .e2, .trk .e4 { color: var(--r-verde); }
+.trk .eh, .trk .eq, .trk .e0 { color: var(--r-rosso); }
+.trk .cat.c0 { fill: #9aa3b2; }
+.trk .cat.c1 { fill: #f5b544; }
+.trk .cat.c2 { fill: var(--r-accento); }
+.trk .r-piede { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 16px; border-top: 1px solid var(--r-bordo); font-size: 13px; color: var(--r-smorto); }
+.trk .r-piede > span:first-child { color: var(--r-testo); font-weight: 700; align-self: center; }
+.trk button.cov { padding: 2px 8px; border: 1px solid transparent; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.trk button.cov:hover { border-color: var(--r-bordo); }
+.trk button.cov.aperta { background: var(--r-morbido); border-color: var(--r-smorto); }
+.trk .cov-mons { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 14px 12px; border-top: 1px solid var(--r-bordo); max-height: 240px; overflow-y: auto; scrollbar-width: thin; }
+.trk a.cov-mon { display: inline-flex; border-radius: 8px; }
+.trk a.cov-mon:hover { background: #2a2f38; }
+.trk a.cov-mon .spr.mini { width: 36px; height: 36px; }
+.trk .cov b { color: var(--r-testo); }
+.trk .cov.su b { color: var(--r-verde); }
+.trk .deb-piede { align-items: center; }
+.trk .deb-gruppo { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+.trk .deb-gruppo b { margin-right: 2px; font-weight: 800; }
+.trk .deb-gruppo .tipo { font-size: 10px; padding: 0 6px; }
+
+/* squadra */
+.trk .sq { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 150px; align-items: center; column-gap: 12px; padding: 8px 16px;
+  border-top: 1px solid var(--r-bordo); cursor: pointer; }
+.trk .sq:first-child { border-top: 0; }
+.trk .sq:hover { background: #262b34; }
+.trk .sq.ko { opacity: .45; }
+.trk .sq .spr.mini { width: 40px; height: 40px; }
+.trk .sq-nome { display: flex; flex-direction: column; min-width: 0; overflow: hidden; white-space: nowrap; font-weight: 700; }
+.trk .sq-nome small { font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.trk .sq-lv { color: var(--r-smorto); font-weight: 700; }
+.trk .sq-ps { display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; font-variant-numeric: tabular-nums; }
+.trk .sq-ps .hp { width: 100%; max-width: none; margin: 0 0 2px; }
+
+/* GUIDA: barra con indietro e titolo, ricerca, sezioni, pagine mie (strumento, natura, tipo) */
+.trk .w-barra { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.trk .w-barra button { flex: none; font-size: 14px; font-weight: 700; padding: 6px 12px; background: var(--r-bg); border: 1px solid var(--r-bordo); border-radius: 9px; cursor: pointer; }
+.trk .w-barra button:hover { border-color: var(--r-smorto); }
+.trk .w-titolo { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trk .w-pagina { font-size: 20px; }   /* le pagine della guida (guida.css) sono in em: 0,7em = 14px */
+.trk .w-pad { padding: 10px 16px; font-size: 15px; }
+.trk .w-cerca { padding: 12px 16px; }
+.trk #trk-cerca { width: 100%; padding: 8px 12px; font-size: 15px; color: var(--r-testo); background: #15171c; border: 1px solid var(--r-bordo); border-radius: 10px; }
+.trk #trk-cerca:focus { outline: 2px solid var(--r-blu); outline-offset: -1px; }
+.trk .w-risultati { max-height: 50vh; overflow-y: auto; scrollbar-width: thin; border-top: 1px solid var(--r-bordo); }
+.trk .w-risultati:empty { display: none; }
+.trk a.w-ris { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 16px; font-size: 15px; }
+.trk a.w-ris:hover { background: #262b34; text-decoration: none; color: inherit; }
+.trk .w-ris-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.trk .w-ris .smorto { font-size: 12px; }
+.trk .w-sezioni { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 16px; }   /* 2 colonne, 6 righe */
+.trk a.w-sez { display: block; padding: 10px 12px; font-size: 14px; font-weight: 700; text-align: center; background: var(--r-morbido); border: 1px solid var(--r-bordo); border-radius: 10px; }
+.trk a.w-sez:hover { background: var(--r-blu); color: #fff; text-decoration: none; border-color: var(--r-blu); }
+.trk .w-testa { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.trk .w-icona { width: 40px; height: 40px; }
+.trk .w-nature { overflow-x: auto; }
+.trk .w-nat-nota { font-size: 13px; margin-bottom: 6px; }
+.trk .w-nat-riga { display: grid; grid-template-columns: repeat(5, minmax(84px, 1fr)); gap: 4px; margin-bottom: 4px; }
+.trk a.w-nat { padding: 4px 6px; font-size: 14px; text-align: center; background: var(--r-morbido); border-radius: 8px; }
+.trk a.w-nat.attiva { background: var(--r-blu); color: #fff; }
+.trk .w-mons { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 10px 16px; font-size: 14px; max-height: 60vh; overflow-y: auto; scrollbar-width: thin; }
+.trk a.w-mon { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* schermi larghi: sezioni della guida in alto (2 righe da 6), sotto il tuo Pokémon a sinistra e l'avversario a destra,
+   poi la pagina della guida a tutta larghezza; stretti: la guida è la scheda GUIDA */
+.trk-sx { container-type: inline-size; min-width: 0; }
+.trk-dx { container-type: inline-size; min-width: 0; }
+.trk-avv { display: none; container-type: inline-size; min-width: 0; }
+.trk-sezioni { display: none; min-width: 0; }
+.trk:not(.affiancata) .trk-dx { display: none; }
+.trk.in-guida .trk-dx { display: block; }
+.trk.in-guida .trk-corpo { display: none; }
+.trk.affiancata { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; align-items: start;
+  grid-template-areas: "sezioni sezioni" "tuo avv" "pagina pagina"; }
+.trk.affiancata .trk-sezioni { grid-area: sezioni; display: block; }
+.trk.affiancata .trk-sx { grid-area: tuo; }
+.trk.affiancata .trk-avv { grid-area: avv; display: block; }
+.trk.affiancata .trk-dx { grid-area: pagina; display: none; }
+.trk.affiancata.con-pagina .trk-dx { display: block; }
+.trk.affiancata .trk-schede [data-scheda="guida"], .trk.affiancata .trk-schede [data-scheda="avv"] { display: none !important; }
+.trk .trk-avv .trk-schede button { cursor: default; }
+.trk.affiancata .trk-sezioni .w-sezioni { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* risultati della ricerca sopra il resto, come un menu a tendina */
+.trk.affiancata .trk-sezioni .r { position: relative; overflow: visible; }
+.trk.affiancata .trk-sezioni .w-risultati { position: absolute; left: 12px; right: 12px; top: 56px; z-index: 30; max-height: 60vh;
+  background: var(--r-bg); border: 1px solid var(--r-bordo); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / .5); }
+/* Pokédex con l'elenco di lato */
+.trk .w-split { display: grid; grid-template-columns: minmax(330px, .85fr) minmax(0, 1.25fr); gap: 14px; align-items: start; }
+.trk .w-split-lista { position: sticky; top: 0; max-height: calc(100vh - 90px); overflow-y: auto; scrollbar-width: thin; }
+.trk .w-split-lista { top: 8px; }
+.trk .w-split-voce { min-width: 0; }
+
+@container (max-width: 560px) {
+  .trk .r-id { grid-template-columns: 80px minmax(0, 1fr); padding: 10px 12px; }
+  .trk .r-spr, .trk .spr.grande { height: 80px; }
+  .trk .spr.grande { width: 80px; }
+  .trk .r-stat { min-width: 120px; padding: 10px 12px; }
+  .trk .mv { grid-template-columns: 16px minmax(0, 1fr) 16px 34px 38px 38px; padding: 4px 12px; font-size: 14px; }
+  .trk .sq { grid-template-columns: 32px minmax(0, 1fr) auto 100px; padding: 6px 12px; }
+}
+
+/* potenza calcolata (mosse a potenza variabile, danni fissi) */
+.trk .n.calc { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+
+/* ---- tipi e categorie: riquadri con sfumatura, nome normale (come nelle immagini di riferimento) */
+.trk .tipo, .trk .cat-badge {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 74px; padding: 3px 10px; border-radius: 6px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 1.2; color: #fff; white-space: nowrap;
+  text-shadow: 0 1px 1px rgb(0 0 0 / .55); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .35);
+}
+.trk .tipo {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 80%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 72%, #000) 100%);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, #000);
+}
+.trk .cat-badge.cat-1 { background: linear-gradient(180deg, #d4402e 0%, #a8231a 50%, #7c140e 100%); border: 1px solid #5e0f0a; color: #ffb347; }
+.trk .cat-badge.cat-2 { background: linear-gradient(180deg, #5a6789 0%, #414c69 50%, #2c3449 100%); border: 1px solid #1f2535; }
+.trk .cat-badge.cat-0 { background: linear-gradient(180deg, #9a9a9a 0%, #7a7a7a 50%, #5a5a5a 100%); border: 1px solid #444; }
+/* dove lo spazio è poco: più piccoli */
+.trk .r-tipi .tipo { min-width: 0; width: 100%; padding: 2px 6px; }
+.trk .deb .tipo, .trk .deb-gruppo .tipo, .trk .r-piede .tipo { min-width: 0; padding: 1px 7px; font-size: 11px; }
+
+/* mosse dell'avversario nascoste finché non le usa */
+.trk .mv-coperta .mv-nome { color: var(--r-smorto); letter-spacing: .2em; font-weight: 800; }
+.trk .mv-testa .nascondi { margin-left: 8px; padding: 0 6px; border: 1px solid var(--r-bordo); border-radius: 999px; background: #1b1e25; cursor: pointer; font-size: 12px; line-height: 18px; }
+.trk .mv-testa .nascondi:hover { border-color: var(--r-smorto); }
+.trk .mv-testa .nascondi.attivo { background: #2b6cd4; border-color: #2b6cd4; }
+
+/* lotte in doppio, triplo, a rotazione: quale Pokémon in campo mostrare */
+.trk .in-campo { display: flex; gap: 6px; margin-bottom: 8px; }
+.trk .ic-mon { flex: 1 1 0; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 4px 8px; border: 1px solid var(--r-bordo); border-radius: 12px;
+  background: var(--r-bg); cursor: pointer; font-size: 13px; font-weight: 700; }
+.trk .ic-mon:hover { border-color: var(--r-smorto); }
+.trk .ic-mon.attivo { border-color: #2b6cd4; background: #1d2a44; }
+.trk .ic-mon .spr.mini { width: 30px; height: 30px; }
+.trk .ic-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; text-align: left; }
+.trk .ic-ps { font-variant-numeric: tabular-nums; }
+
+/* ---- tabella dei tipi (tema scuro) */
+.trk .tt-pagina { padding: 14px 16px; }
+.trk .tt-legenda { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 12px; font-size: 13px; }
+.trk .tt-leg { display: flex; align-items: center; gap: 8px; }
+.trk .tt-scorri { overflow-x: auto; scrollbar-width: thin; }
+.trk .tt { border-collapse: separate; border-spacing: 2px; margin: 0 auto; }
+.trk .tt th, .trk .tt td { padding: 0; text-align: center; }
+.trk .tt td { width: 40px; height: 34px; background: #262b34; border-radius: 6px; }
+.trk .tt tbody tr:hover td { background: #2f3644; }
+.trk .tt-asse { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--r-smorto); padding: 2px 0 6px; }
+.trk .tt-angolo { font-size: 11px; color: var(--r-smorto); font-weight: 700; white-space: nowrap; padding-right: 6px; vertical-align: bottom; }
+.trk a.tt-link { display: block; text-decoration: none; }
+.trk a.tt-link:hover { text-decoration: none; filter: brightness(1.15); }
+.trk .tt-tipo { display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .02em;
+  text-shadow: 0 1px 1px rgb(0 0 0 / .6); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 80%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 72%, #000) 100%);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, #000); }
+.trk .tt-c { width: 40px; height: 30px; }
+.trk .tt-r { width: 70px; height: 34px; }
+.trk .tt-v { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-size: 11px; font-weight: 800; color: #fff; }
+.trk .tt-2 { border-radius: 50%; background: #3fb862; color: #0c2a14; }
+.trk .tt-h { border-radius: 6px; background: #f07042; }
+.trk .tt-0 { border-radius: 4px; background: #000; border: 1px solid #555; }
+.trk .tt-nota { margin: 10px 0 0; font-size: 12px; }
+/* fila dell'avversario: tutta la squadra, quelli in campo con un pallino */
+.trk .in-campo.avv { flex-wrap: wrap; }
+.trk .in-campo.avv .ic-mon { flex: 1 1 calc(33% - 6px); position: relative; }
+.trk .ic-mon.ko { opacity: .45; }
+.trk .ic-campo { position: absolute; top: 4px; left: 4px; width: 8px; height: 8px; border-radius: 50%; background: #3fb862; box-shadow: 0 0 0 2px #1f232b; }
+
+/* lotte con due avversari o con un compagno: separatori nella fila */
+.trk .in-campo { flex-wrap: wrap; align-items: stretch; }
+.trk .ic-sep { flex: 0 0 100%; margin: 4px 2px 0; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--r-smorto); }
+.trk .ic-mon.alleato { border-style: dashed; }
+
+/* la fila in alto (squadra fuori lotta; in lotta chi è in campo, la squadra e il compagno): piccola, a griglia */
+.trk .in-campo { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 5px; margin-bottom: 8px; }
+.trk .in-campo .ic-mon, .trk .in-campo.avv .ic-mon { position: relative; flex: none; min-width: 0; padding: 2px 7px 2px 4px; gap: 4px; font-size: 12px; border-radius: 10px; }
+.trk .in-campo .ic-mon .spr.mini { width: 28px; height: 28px; }
+.trk .in-campo .ic-sep { grid-column: 1 / -1; margin: 2px 2px 0; }
+.trk .in-campo .ic-ps { font-size: 11px; }
+/* la fila: tre per riga (la squadra intera sta in due righe ordinate) */
+.trk .in-campo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* icone nitide (ritagliate dagli sprite 96x96): rimpicciolite morbide, non a pixel */
+.trk .spr.hd { image-rendering: auto; object-fit: contain; }
+.trk .ab-descr { font-size: 12px; line-height: 1.35; color: var(--r-smorto); margin-top: 1px; }
+.trk .r-testo > .ab-descr { white-space: normal; overflow: visible; text-overflow: clip; }
+/* ---- 0.13.5: occhio per nascondere statistiche, strumento e mosse dell'avversario */
+.trk .mv-testa .nascondi { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 22px; padding: 0; vertical-align: middle;
+  color: #c9d1dc; background: linear-gradient(#252a33, #1b1e25); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); transition: background .15s, color .15s, border-color .15s; }
+.trk .mv-testa .nascondi:hover { color: #fff; border-color: #6b7588; }
+.trk .mv-testa .nascondi.attivo { color: #fff; background: linear-gradient(#3a7be6, #2b6cd4); border-color: #2b6cd4; }
+.trk .occhio { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.trk .occhio circle { fill: currentColor; stroke: none; }
+.trk .occhio .sbarra { stroke-width: 2.4; }
+/* ---- 0.13.9: dove sei (fuori lotta) */
+.trk .dove-sei { padding: 10px; display: grid; gap: 8px; }
+.trk .dove-nome { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 800; }
+.trk .avv-pin { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 0 4px rgb(255 59 59 / .3); }
+.trk .dove-sei .g-mappa { max-width: 720px; }
+.trk .dove-nota { font-size: 13px; }
+/* ---- 0.13.13: fila dell'avversario sempre da 6, caselle vuote */
+.trk .ic-mon.ic-vuoto { min-height: 34px; background: transparent; border: 1px dashed var(--r-bordo); cursor: default; }
+.trk .ic-mon.ic-vuoto:hover { border-color: var(--r-bordo); }
+/* ---- 0.13.15: squadra e avversario alti uguali (il riquadro più corto si allunga; mosse in mezzo, piede in fondo) */
+.trk.affiancata .trk-sx, .trk.affiancata .trk-avv { align-self: stretch; display: flex; flex-direction: column; }
+.trk.affiancata .trk-corpo, .trk.affiancata .trk-avv-corpo { flex: 1; display: flex; flex-direction: column; }
+.trk.affiancata .trk-corpo > .r, .trk.affiancata .trk-avv-corpo > .r { flex: 1; display: flex; flex-direction: column; }
+.trk.affiancata .trk-corpo > .r > .r-mosse, .trk.affiancata .trk-avv-corpo > .r > .r-mosse { flex: 1 0 auto; }
+.trk.affiancata.in-guida .trk-corpo { display: none; }
+/* ---- 0.13.19: scritta per calibrare la posizione */
+.trk .dove-calibra { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--r-giallo, #e0b84a); border-radius: 8px; color: var(--r-giallo, #e0b84a); font-size: 13px; }
+/* ---- 0.13.21: mappa fuori lotta (Unima / Johto); strumenti di un luogo in poco spazio */
+.trk .mappa-regioni { display: flex; gap: 6px; margin: 4px 0 10px; }
+.g-str-compatti { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; padding: 6px 2px 2px; }
+.g-str-mini { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; line-height: 1.3; }
+.g-str-mini a { display: inline-flex; align-items: center; gap: 4px; }
+.g-str-nome { white-space: nowrap; }
+.g-str-dove { flex-basis: 100%; padding-left: 28px; font-size: 12px; color: var(--g-smorto, #8b93a1); }
+.g-str-mini .g-ic { width: 24px; height: 24px; }
+.g-et.g-parte { font-weight: 700; }
+/* ---- 0.13.22: lettere degli IV accanto alle statistiche */
+.trk .st b .iv { display: inline-block; width: 1.2em; margin-left: 10px; font-style: normal; font-weight: 800; text-align: center; }
+/* il totale allineato ai numeri quando accanto ci sono le lettere */
+.trk .r-stat.con-iv .bst b { padding-right: calc(1.2em + 10px); }
+.trk .iv-S { color: #5aa9ff; }
+.trk .iv-A { color: var(--r-verde); }
+.trk .iv-B { color: #c9a227; }
+.trk .iv-C { color: var(--r-rosso); }
+.trk .iv-D { color: #8b93a1; }
+/* ---- 0.13.23: verde e rosso della natura nelle statistiche più scuri */
+.trk .st.piu { color: var(--r-verde); }
+.trk .st.meno { color: var(--r-rosso); }
+/* ---- 0.13.26: foto degli strumenti nella pagina del luogo */
+.g-str-compatti { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px 16px; }
+.trk .g-str-foto { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; padding-left: 28px; margin-top: 4px; }
+.trk .g-str-foto .g-shot { width: 13em; max-width: 100%; margin: 0; border-radius: 8px; }
+.g-str-mini { align-content: flex-start; align-self: start; }
+
+/* tutor: pallino del colore dei cocci */
+.g-cocci{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+.g-cocci::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+
+/* tipi cambiati in lotta (Mutatipo, Libero, Cambiacolore...) */
+.trk .r-tipi.cambiati .tipo { outline: 2px dashed #f2c94c; outline-offset: 1px; }
+
+/* abilità e strumenti che cambiano statistiche e potenza: ▲ verde / ▼ rosso accanto al valore */
+.trk sup.mod { font-size: .62em; margin-left: 2px; vertical-align: super; }
+.trk sup.mod.su { color: var(--r-verde); }
+.trk sup.mod.giu { color: var(--r-rosso); }
+
+/* effetti sul campo (Riflesso, Vento in coda, meteo...) sopra le mosse */
+.trk .r-campo { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px; border-top: 1px solid rgba(255,255,255,.06); cursor: help; }
+.trk .campo-ef { font-size: .8em; padding: 2px 8px; border-radius: 10px; background: rgba(63,184,98,.16); border: 1px solid rgba(63,184,98,.45); white-space: nowrap; }
+.trk .campo-ef b { font-weight: 800; }
+.trk .campo-ef.meteo { background: rgba(120,160,230,.16); border-color: rgba(120,160,230,.5); }
+.trk .campo-ef.meteo-sole { background: rgba(242,150,60,.18); border-color: rgba(242,150,60,.55); }
+.trk .campo-ef.meteo-sabbia { background: rgba(190,160,90,.18); border-color: rgba(190,160,90,.55); }
+
+/* problema di stato accanto ai PS (PAR, BRU...) */
+.trk .stato-ch { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 6px; margin-left: 6px; color: #fff; vertical-align: 1px; cursor: help; }
+.trk .stato-par { background: #c9a227; } .trk .stato-bru { background: #d0582e; } .trk .stato-avv { background: #9b4fc1; }
+.trk .stato-son { background: #7d7d8c; } .trk .stato-con { background: #4fa3c9; }
+/* tabella delle nature */
+.trk .tab-nature { width: 100%; border-collapse: collapse; font-size: 14px; }
+.trk .tab-nature th { text-align: left; font-size: 12px; opacity: .7; padding: 4px 8px; }
+.trk .tab-nature td { padding: 5px 8px; border-top: 1px solid rgba(255,255,255,.06); }
+.trk .tab-nature td.su { color: var(--r-verde); } .trk .tab-nature td.giu { color: var(--r-rosso); }

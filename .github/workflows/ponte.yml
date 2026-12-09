@@ -1,0 +1,33 @@
+# BB2 Ponte: compilato qui, dal codice pubblico del repository, e pubblicato nelle Release
+# (chiunque può controllare che l'.exe scaricato viene da questo codice: hash SHA-256 nelle note).
+# Per una nuova versione: git tag ponte-v0.1.3 && git push origin ponte-v0.1.3
+name: BB2 Ponte
+on:
+  push:
+    tags: ['ponte-v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compila:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compila
+        run: dotnet publish ponte/BB2Ponte.csproj -c Release -o dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BB2-Ponte
+          path: dist/BB2-Ponte.exe
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $h = (Get-FileHash dist/BB2-Ponte.exe -Algorithm SHA256).Hash
+          $note = "Compilato da GitHub Actions dal codice di questo repository (commit ${{ github.sha }}).`n`nSHA-256: ``$h``"
+          gh release create "${{ github.ref_name }}" dist/BB2-Ponte.exe --title "BB2 Ponte ${{ github.ref_name }}" --notes "$note"
