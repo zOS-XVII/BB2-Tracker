@@ -68,7 +68,7 @@ const T = {
   statiNomi: [{ par: 'Paralisi', son: 'Sonno', con: 'Congelamento', bru: 'Scottatura', avv: 'Avvelenamento' }, { par: 'Paralysis', son: 'Sleep', con: 'Freeze', bru: 'Burn', avv: 'Poison' }],
   statiAiuto: [{ par: 'Velocità ×0,25', bru: 'danni fisici ×0,5' }, { par: 'Speed ×0.25', bru: 'physical damage ×0.5' }],
   nature: ['Nature', 'Natures'], neutraCorta: ['neutra', 'neutral'],
-  stabMutatipo: ['diventa del tipo della mossa prima di usarla', 'becomes the type of the move before using it'],
+  stabMutatipo: ['diventa del tipo della prima mossa che usa (una volta per ingresso in campo)', 'becomes the type of the first move it uses (once per switch-in)'],
   tipiCambiati: ['Tipo cambiato in lotta', 'Type changed in battle'],
   esp: ['Esperienza', 'Experience'], nessuno: ['nessuno strumento', 'no item'],
   guidaAssente: ['Guida non disponibile: qui ci sono solo i dati letti dalla ROM.', 'Guide not available: only data read from the ROM here.'],
@@ -304,11 +304,14 @@ export function avviaTracker(fonte, dati, el, extra) {
     const a = tipiAttuali(p), b = tipiDi(formaDi(p));
     return a.length !== b.length || a.some((t, i) => t !== b[i]);
   };
-  /** Mutatipo / Libero: prende il tipo di ogni mossa prima di usarla, quindi tutte le mosse d'attacco hanno lo STAB. */
+  /** Mutatipo / Libero (in BB2 come in nona generazione: una volta per ingresso in campo): finché non è scattato
+   *  la prima mossa d'attacco avrà lo STAB qualunque sia; dopo (tipi in lotta diversi da quelli della specie) il
+   *  Pokémon resta del nuovo tipo fino a quando esce, e lo STAB torna quello normale. */
   const haMutatipo = (p) => {
     const ab = p ? abilitaDi(p) : null;
     return ab != null && /^(Protean|Libero)$/i.test(N.abilita(ab, 'en') ?? '');
   };
+  const mutatipoPronto = (p) => haMutatipo(p) && !tipiCambiati(p);
 
   /** Problema di stato in lotta: numero da bw2.js (1 paralisi, 2 sonno, 3 congelamento, 4 scottatura, 5 veleno). */
   function statoDi(p) {
@@ -658,7 +661,7 @@ export function avviaTracker(fonte, dati, el, extra) {
       mm.motivi.push(...mc.motivi);
     }
     const tipoM = mm ? mm.tipo : d?.tipo;
-    const mutatipo = !!(d && d.pot && attaccante && cat !== 0 && haMutatipo(attaccante));
+    const mutatipo = !!(d && d.pot && attaccante && cat !== 0 && mutatipoPronto(attaccante));
     const stab = d && d.pot && attaccante && (mutatipo || tipiAttuali(attaccante).includes(tipoM));
     const titoloStab = stab ? (mm?.adattabilita ? `${tr('stab')} (${nomeAbilita(qa.abId)}: ${tr('stabAdatt')})` : tr('stab'))
       + (mutatipo ? ` (${nomeAbilita(abilitaDi(attaccante))}: ${tr('stabMutatipo')})` : '') : '';
