@@ -260,17 +260,16 @@ body.modo-melon main { max-width: 1880px; }
 .trk .r-mosse:empty { min-height: 12px; }
 .trk .r-mosse .mv:not(:first-child) { border-top: 1px solid rgb(127 127 127 / .12); }
 .trk .mv-nome { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
-.trk .mv-cella { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; min-width: 0; }
-.trk .mv-cella > .vl { flex: 0 1 auto; min-width: 5.5em; overflow: hidden; }
-/* effetti aggiuntivi della mossa (effettimosse.js): pillole piccole a destra del nome; se accanto al nome non ci
-   stanno vanno tutte nella riga sotto (e lì, se serve, a capo) */
-.trk .mv-ef { flex: 1 1 auto; min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; }
-.trk .ef { font-size: 11px; font-weight: 700; line-height: 16px; padding: 0 6px; border-radius: 999px; white-space: nowrap; cursor: help;
-  max-width: 100%; overflow: hidden; text-overflow: ellipsis;
-  color: #c3cad6; background: rgb(154 163 178 / .12); box-shadow: inset 0 0 0 1px rgb(154 163 178 / .28); }
-/* tutto grigio chiaro; verde/rosso scuri (come gli stadi delle statistiche) solo per le statistiche che salgono/scendono */
-.trk .ef-stat-su { color: var(--r-testo); background: #1f3d2c; box-shadow: none; }
-.trk .ef-stat-giu { color: var(--r-testo); background: #4a2422; box-shadow: none; }
+.trk .mv-cella { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 6px; min-width: 0; }
+.trk .mv-cella > .vl { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+/* effetti aggiuntivi della mossa (effettimosse.js) scritti come testo dopo il nome: «Geloraggio: congela 10%».
+   Se accanto al nome non c'è posto il testo va nella riga sotto e lì va a capo come una frase. */
+.trk .mv-cella.con-ef .mv-nome::after { content: ':'; color: var(--r-smorto); }
+.trk .mv-ef { flex: 1 1 9em; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: #b4bcc8; }
+.trk .ef { white-space: nowrap; cursor: help; }
+/* tutto grigio chiaro; verde/rosso (come le statistiche) solo per le statistiche che salgono/scendono */
+.trk .ef-stat-su { color: var(--r-verde); }
+.trk .ef-stat-giu { color: var(--r-rosso); }
 .trk .n { text-align: right; }
 .trk .n.stab { color: var(--r-verde); font-weight: 800; }
 .trk .ic { width: 16px; height: 16px; display: block; }

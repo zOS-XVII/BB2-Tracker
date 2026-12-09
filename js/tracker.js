@@ -5,7 +5,7 @@
 import { lang } from './lingua.js';
 import { Osservatore, cercaSquadre } from './squadra.js';
 import { LettoreBW2 } from './bw2.js';
-import { COLORI, TIPI_EN, efficacia, nomeTipo } from './tipi.js';
+import { COLORI, TIPI_EN, TIPI_IT, efficacia, nomeTipo } from './tipi.js';
 import * as guida from './guida.js';
 import { IMG_GUIDA } from './percorsi.js';
 import { effettiMossa } from './effettimosse.js';
@@ -662,6 +662,7 @@ export function avviaTracker(fonte, dati, el, extra) {
       mm.motivi.push(...mc.motivi);
     }
     const tipoM = mm ? mm.tipo : d?.tipo;
+    const efTesto = etichetteEffetti(id, d);
     const mutatipo = !!(d && d.pot && attaccante && cat !== 0 && mutatipoPronto(attaccante));
     const stab = d && d.pot && attaccante && (mutatipo || tipiAttuali(attaccante).includes(tipoM));
     const titoloStab = stab ? (mm?.adattabilita ? `${tr('stab')} (${nomeAbilita(qa.abId)}: ${tr('stabAdatt')})` : tr('stab'))
@@ -675,7 +676,7 @@ export function avviaTracker(fonte, dati, el, extra) {
     const descr = [dati.descrMossa?.(id), effettiHtml(id).replace(/<[^>]+>/g, '')].filter(Boolean).join(' — ');
     return `<div class="mv" title="${esc((tr('categorie')[cat] ?? '') + (descr ? ' — ' + descr : ''))}">
       ${ICONE_CAT[cat] ?? ICONE_CAT[0]}
-      <span class="mv-cella">${lkMossa(id, `<span class="mv-nome" style="color:${COLORI[tipoM] ?? '#ddd'}"${tipoM !== d?.tipo ? ` title="${esc(motiviMod)}"` : ''}>${esc(nomeMossa(id))}</span>`)}${etichetteEffetti(id, d)}</span>
+      <span class="mv-cella${efTesto ? ' con-ef' : ''}">${lkMossa(id, `<span class="mv-nome" style="color:${COLORI[tipoM] ?? '#ddd'}"${tipoM !== d?.tipo ? ` title="${esc(motiviMod)}"` : ''}>${esc(nomeMossa(id))}</span>`)}${efTesto}</span>
       ${iconaEff(eff)}
       <span class="n">${pp ?? d?.pp ?? ''}</span>
       ${(() => {
@@ -691,11 +692,20 @@ export function avviaTracker(fonte, dati, el, extra) {
       <span class="n">${d && d.prec && d.prec <= 100 ? d.prec : '—'}</span>
     </div>`;
   }
-  /** Gli effetti aggiuntivi della mossa in breve (effettimosse.js), accanto al nome: niente se fa solo danno. */
+  /** Gli effetti aggiuntivi della mossa in breve (effettimosse.js), scritti come testo dopo il nome
+   *  («Geloraggio: congela 10%, area»): niente se fa solo danno. Il dettaglio resta nel title. */
   function etichetteEffetti(id, d) {
     const ef = d ? effettiMossa(d, nomeEn(id), L() === 'it' ? 0 : 1) : [];
-    return ef.length ? `<span class="mv-ef">${ef.map((e) => `<span class="ef ${e.c}" title="${esc(e.d)}">${esc(e.t)}</span>`).join('')}</span>` : '';
+    return ef.length ? `<span class="mv-ef">${ef.map((e) => `<span class="ef ${e.c}" title="${esc(e.d)}">${esc(minuscolaEffetto(e.t))}</span>`).join(', ')}</span>` : '';
   }
+  /** Gli effetti si leggono come una frase: «Congela 10%» → «congela 10%»; restano maiuscoli i tipi, le
+   *  statistiche abbreviate (Att, Vel, A.Sp…), le sigle (KO, PS) e i nomi propri (Bora, Levitazione). */
+  const MAIUSCOLE = new Set([...TIPI_IT, ...TIPI_EN, 'Att', 'Dif', 'Vel', 'Prec', 'Elus', 'Atk', 'Def', 'Spe', 'SpA', 'SpD', 'Acc', 'Eva',
+    'Bora', 'Blizzard', 'Levitazione', 'Levitate']);
+  const minuscolaEffetto = (t) => {
+    const w = t.split(/[ /,(]/)[0];
+    return /^\p{Lu}\p{Ll}/u.test(t) && !MAIUSCOLE.has(w) ? t[0].toLowerCase() + t.slice(1) : t;
+  };
   const testaMosse = (n) => `<div class="mv mv-testa"><span class="mv-tit">${tr('mosse')} ${n}/4</span><span class="n">PP</span><span class="n">${tr('pot')}</span><span class="n">${tr('prec')}</span></div>`;
   const barraPs = (pct, p = null) => `<div class="hp"><span class="hp-et">${tr('ps')}</span><span class="barre"><i${p ? ` data-psv="${esc(idMon(p))}" data-reale="${p.ps}" data-max="${p.psMax}" data-f="b"` : ''} style="width:${pct}%;background:${coloreps(pct)}"></i></span></div>`;
   const coloreps = (pct) => (pct > 50 ? '#3fb862' : pct > 20 ? '#f2c94c' : '#e04848');
