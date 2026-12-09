@@ -39,31 +39,31 @@ const STATI = {
 // sequenze (u16 a 0x10) -> [testo it, testo en, spiegazione it, spiegazione en, opzioni]
 // opzioni: d = solo mosse con danno, s = solo mosse di stato, c = classe, solo = niente etichette dai campi
 const SEQ = {
-  7: ['Va KO', 'User faints', 'Chi la usa va KO', 'The user faints', { c: 'ef-giu' }],
+  7: ['Va KO', 'User faints', 'Chi la usa va KO', 'The user faints'],
   8: ['Solo su chi dorme', 'Sleeping target', 'Funziona solo se il bersaglio dorme', 'Works only if the target is asleep'],
   9: ['Copia la mossa', 'Copies move', 'Usa l\'ultima mossa del bersaglio', 'Uses the target\'s last move'],
   17: ['Non manca', 'Never misses', 'Non sbaglia mai (ignora precisione ed elusione)', 'Never misses (ignores accuracy and evasion)'],
   25: ['Azzera modifiche', 'Resets stats', 'Azzera le modifiche alle statistiche di tutti', 'Resets everyone\'s stat changes'],
   26: ['Restituisce ×2', 'Returns ×2', 'Subisce per 2 turni, poi restituisce il doppio dei danni', 'Endures 2 turns, then returns double the damage'],
-  27: ['Poi confuso', 'Then confused', 'Attacca per 2-3 turni senza poter cambiare, poi si confonde', 'Attacks for 2-3 turns, then becomes confused', { c: 'ef-giu' }],
+  27: ['Poi confuso', 'Then confused', 'Attacca per 2-3 turni senza poter cambiare, poi si confonde', 'Attacks for 2-3 turns, then becomes confused'],
   28: ['Fa cambiare', 'Forces switch', 'Costringe il bersaglio a cambiare (in natura fa finire la lotta)', 'Forces the target to switch out (ends wild battles)'],
   30: ['Cambia tipo', 'Changes type', 'Diventa del tipo di una delle sue mosse', 'Becomes the type of one of its moves', { s: 1 }],
   34: ['Monete', 'Coins', 'Sparge monete raccolte a fine lotta', 'Scatters coins picked up after battle'],
   35: ['Speciali ½', 'Special ½', 'Dimezza i danni speciali alla tua squadra per 5 turni', 'Halves special damage to your side for 5 turns'],
-  36: ['Scotta/Par./Cong.', 'Brn/Par/Frz', 'Può scottare, paralizzare o congelare', 'May burn, paralyze or freeze', { c: 'ef-bru' }],
-  37: ['Cura tutto, dorme', 'Full heal, sleeps', 'Recupera tutti i PS e cura gli stati, poi dorme 2 turni', 'Restores all HP and status, then sleeps 2 turns', { c: 'ef-su' }],
-  38: ['KO in un colpo', 'OHKO', 'Manda KO in un colpo (non funziona su livelli più alti)', 'Knocks out in one hit (fails on higher levels)', { c: 'ef-su' }],
+  36: ['Scotta/Par./Cong.', 'Brn/Par/Frz', 'Può scottare, paralizzare o congelare', 'May burn, paralyze or freeze'],
+  37: ['Cura tutto, dorme', 'Full heal, sleeps', 'Recupera tutti i PS e cura gli stati, poi dorme 2 turni', 'Restores all HP and status, then sleeps 2 turns'],
+  38: ['KO in un colpo', 'OHKO', 'Manda KO in un colpo (non funziona su livelli più alti)', 'Knocks out in one hit (fails on higher levels)'],
   39: ['Carica 1 turno', 'Charges', 'Si carica al primo turno, attacca al secondo', 'Charges on the first turn, attacks on the second'],
-  45: ['Danno se manca', 'Crash if miss', 'Se manca, chi la usa perde metà dei PS', 'If it misses, the user loses half its HP', { c: 'ef-giu' }],
+  45: ['Danno se manca', 'Crash if miss', 'Se manca, chi la usa perde metà dei PS', 'If it misses, the user loses half its HP'],
   46: ['Blocca i cali', 'No stat drops', 'Impedisce i cali di statistiche alla tua squadra per 5 turni', 'Prevents stat drops on your side for 5 turns'],
-  47: ['Brutto colpo +2', 'Crit +2', 'Aumenta molto la probabilità di brutti colpi', 'Greatly raises the critical-hit ratio', { c: 'ef-su' }],
+  47: ['Brutto colpo +2', 'Crit +2', 'Aumenta molto la probabilità di brutti colpi', 'Greatly raises the critical-hit ratio'],
   57: ['Si trasforma', 'Transforms', 'Si trasforma nel bersaglio (mosse con 5 PP)', 'Transforms into the target (moves with 5 PP)'],
   65: ['Fisici ½', 'Physical ½', 'Dimezza i danni fisici alla tua squadra per 5 turni', 'Halves physical damage to your side for 5 turns'],
   75: ['Carica 1 turno', 'Charges', 'Si carica al primo turno, attacca al secondo', 'Charges on the first turn, attacks on the second'],
   78: ['Non manca', 'Never misses', 'Non sbaglia mai', 'Never misses'],
   79: ['Sostituto', 'Substitute', 'Crea un sostituto con 1/4 dei PS', 'Makes a substitute with 1/4 HP'],
-  80: ['Ricarica 1 turno', 'Recharge', 'Al turno dopo non può agire', 'Cannot act on the next turn', { c: 'ef-giu' }],
-  81: ['Att +1 se colpito', 'Atk +1 if hit', 'Continua a attaccare; l\'Attacco sale quando viene colpito', 'Keeps attacking; Attack rises when hit'],
+  80: ['Ricarica 1 turno', 'Recharge', 'Al turno dopo non può agire', 'Cannot act on the next turn'],
+  81: ['Att +1 se colpito', 'Atk +1 if hit', 'Continua a attaccare; l\'Attacco sale quando viene colpito', 'Keeps attacking; Attack rises when hit', { c: 'ef-stat-su' }],
   82: ['Copia una mossa', 'Copies a move', 'Sostituisce questa mossa con l\'ultima del bersaglio', 'Replaces this move with the target\'s last move'],
   83: ['Mossa a caso', 'Random move', 'Usa una mossa a caso', 'Uses a random move'],
   85: ['Nessun effetto', 'No effect', 'Non fa nulla', 'Does nothing'],
@@ -78,15 +78,15 @@ const SEQ = {
   98: ['Porta con sé', 'Destiny Bond', 'Se va KO prima della sua prossima mossa, ci va anche chi l\'ha colpito', 'If it faints before its next move, so does the attacker'],
   100: ['−4 PP', '−4 PP', 'Toglie 4 PP all\'ultima mossa del bersaglio', 'Removes 4 PP from the target\'s last move'],
   101: ['Lascia 1 PS', 'Leaves 1 HP', 'Lascia al bersaglio almeno 1 PS', 'Always leaves the target with at least 1 HP'],
-  102: ['Cura la squadra', 'Heals party status', 'Cura i problemi di stato di tutta la squadra', 'Cures the whole party\'s status problems', { c: 'ef-su' }],
+  102: ['Cura la squadra', 'Heals party status', 'Cura i problemi di stato di tutta la squadra', 'Cures the whole party\'s status problems'],
   104: ['Colpi crescenti', 'Rising hits', 'Fino a 3 colpi, ognuno più forte (ognuno può mancare)', 'Up to 3 hits, each stronger (each can miss)'],
-  105: ['Ruba strumento', 'Steals item', 'Ruba lo strumento del bersaglio', 'Steals the target\'s item', { c: 'ef-su' }],
+  105: ['Ruba strumento', 'Steals item', 'Ruba lo strumento del bersaglio', 'Steals the target\'s item'],
   106: ['Blocca la fuga', 'No escape', 'Il bersaglio non può fuggire né cambiare', 'The target cannot flee or switch'],
   109: ['Maledizione', 'Curse', 'Spettro: perde 1/2 dei PS e il bersaglio perde 1/4 a turno. Altri: Att e Dif +1, Vel −1', 'Ghost: loses 1/2 HP, target loses 1/4 per turn. Others: Atk and Def +1, Spe −1', { solo: 1 }],
   111: ['Protezione', 'Protects', 'Si protegge dalle mosse per un turno (di fila può fallire)', 'Protects from moves this turn (may fail if repeated)'],
   112: ['Punte', 'Spikes', 'Danni a chi entra nel campo avversario (fino a 3 strati)', 'Damages foes that switch in (up to 3 layers)'],
-  115: [['Danni 1/16 a turno', 'Damage 1/16 per turn', 'Ogni turno toglie 1/16 dei PS a chi non è Roccia, Terra o Acciaio', 'Each turn deals 1/16 HP to Pokémon that are not Rock, Ground or Steel', { c: 'ef-giu' }],
-    ['Roccia D.Sp ×1,5', 'Rock SpD ×1.5', 'La Difesa Speciale dei Pokémon Roccia è ×1,5', 'Rock-type Pokémon get ×1.5 Sp. Def', { c: 'ef-su' }],
+  115: [['Danni 1/16 a turno', 'Damage 1/16 per turn', 'Ogni turno toglie 1/16 dei PS a chi non è Roccia, Terra o Acciaio', 'Each turn deals 1/16 HP to Pokémon that are not Rock, Ground or Steel'],
+    ['Roccia D.Sp ×1,5', 'Rock SpD ×1.5', 'La Difesa Speciale dei Pokémon Roccia è ×1,5', 'Rock-type Pokémon get ×1.5 Sp. Def'],
     ['5 turni', '5 turns', 'Tempesta di sabbia per 5 turni (8 con Roccialiscia)', 'Sandstorm for 5 turns (8 with Smooth Rock)']],
   116: ['Resta a 1 PS', 'Endures', 'In questo turno resta con almeno 1 PS', 'Survives this turn with at least 1 HP'],
   117: ['×2 a turno', 'Doubles each turn', 'Attacca per 5 turni, ogni volta più forte', 'Attacks for 5 turns, stronger each time'],
@@ -96,18 +96,18 @@ const SEQ = {
   127: ['Passa le modifiche', 'Baton Pass', 'Cambia e passa le modifiche al Pokémon che entra', 'Switches out, passing stat changes on'],
   128: ['×2 su chi cambia', '×2 on switch', 'Doppia potenza se il bersaglio sta cambiando', 'Double power if the target is switching out'],
   129: ['Toglie trappole', 'Clears hazards', 'Libera da Punte, Levitoroccia, Fiocchi Tossici e trappole', 'Removes Spikes, Stealth Rock, Toxic Spikes and binding'],
-  132: ['Cura (meteo)', 'Heals (weather)', 'Recupera PS: metà, 2/3 col sole, 1/4 con altri meteo', 'Restores HP: half, 2/3 in sun, 1/4 in other weather', { c: 'ef-su', solo: 1 }],
+  132: ['Cura (meteo)', 'Heals (weather)', 'Recupera PS: metà, 2/3 col sole, 1/4 con altri meteo', 'Restores HP: half, 2/3 in sun, 1/4 in other weather', { solo: 1 }],
   135: ['Tipo variabile', 'Variable type', 'Il tipo dipende dal Pokémon', 'Its type depends on the Pokémon'],
-  136: [['Acqua ×1,5', 'Water ×1.5', 'Le mosse Acqua fanno ×1,5 di danni', 'Water moves deal ×1.5 damage', { c: 'ef-su' }],
-    ['Fuoco ×0,5', 'Fire ×0.5', 'Le mosse Fuoco fanno metà danni', 'Fire moves deal half damage', { c: 'ef-giu' }],
+  136: [['Acqua ×1,5', 'Water ×1.5', 'Le mosse Acqua fanno ×1,5 di danni', 'Water moves deal ×1.5 damage'],
+    ['Fuoco ×0,5', 'Fire ×0.5', 'Le mosse Fuoco fanno metà danni', 'Fire moves deal half damage'],
     ['5 turni', '5 turns', 'Pioggia per 5 turni (8 con Rocciaumida). Tuono e Tifone non mancano; Solarraggio ha metà potenza; Mattindoro, Sintesi e Lucelunare curano 1/4', 'Rain for 5 turns (8 with Damp Rock). Thunder and Hurricane never miss; Solar Beam has half power; Morning Sun, Synthesis and Moonlight heal 1/4']],
-  137: [['Fuoco ×1,5', 'Fire ×1.5', 'Le mosse Fuoco fanno ×1,5 di danni', 'Fire moves deal ×1.5 damage', { c: 'ef-su' }],
-    ['Acqua ×0,5', 'Water ×0.5', 'Le mosse Acqua fanno metà danni', 'Water moves deal half damage', { c: 'ef-giu' }],
+  137: [['Fuoco ×1,5', 'Fire ×1.5', 'Le mosse Fuoco fanno ×1,5 di danni', 'Fire moves deal ×1.5 damage'],
+    ['Acqua ×0,5', 'Water ×0.5', 'Le mosse Acqua fanno metà danni', 'Water moves deal half damage'],
     ['5 turni', '5 turns', 'Sole per 5 turni (8 con Rocciacalda). Solarraggio senza carica; nessuno viene congelato; Tuono e Tifone hanno precisione 50%; Mattindoro, Sintesi e Lucelunare curano 2/3', 'Sun for 5 turns (8 with Heat Rock). Solar Beam needs no charge; nobody gets frozen; Thunder and Hurricane have 50% accuracy; Morning Sun, Synthesis and Moonlight heal 2/3']],
-  142: ['Att al massimo', 'Max Atk', 'Perde metà dei PS e porta l\'Attacco al massimo', 'Loses half its HP to maximize Attack', { c: 'ef-su', solo: 1 }],
+  142: ['Att al massimo', 'Max Atk', 'Perde metà dei PS e porta l\'Attacco al massimo', 'Loses half its HP to maximize Attack', { c: 'ef-stat-su', solo: 1 }],
   143: ['Copia modifiche', 'Copies stats', 'Copia le modifiche alle statistiche del bersaglio', 'Copies the target\'s stat changes'],
   144: ['Restituisce ×2', 'Returns ×2', 'Restituisce il doppio dei danni speciali subiti nel turno', 'Returns double the special damage taken this turn'],
-  145: ['Carica (Dif +1)', 'Charges (Def +1)', 'Al primo turno si carica alzando la Difesa, attacca al secondo', 'Charges on the first turn raising Defense, attacks on the second'],
+  145: ['Carica (Dif +1)', 'Charges (Def +1)', 'Al primo turno si carica alzando la Difesa, attacca al secondo', 'Charges on the first turn raising Defense, attacks on the second', { c: 'ef-stat-su' }],
   146: ['×2 su Volo/Rimbalzo', '×2 vs Fly/Bounce', 'Doppia potenza su chi è in aria per Volo, Rimbalzo o Cadutalibera', 'Double power against a target in the air (Fly, Bounce, Sky Drop)'],
   147: ['×2 su Fossa', '×2 vs Dig', 'Doppia potenza su chi è sottoterra per Fossa', 'Double power against a target underground (Dig)'],
   148: ['Colpisce fra 2 turni', 'Hits in 2 turns', 'Il colpo arriva due turni dopo', 'The attack lands two turns later'],
@@ -120,13 +120,13 @@ const SEQ = {
   155: ['In volo 1 turno', 'Flies 1 turn', 'Vola al primo turno (quasi intoccabile), attacca al secondo', 'Flies up on the first turn (hard to hit), attacks on the second'],
   158: ['Solo al primo turno', 'First turn only', 'Funziona solo al primo turno in campo', 'Works only on the first turn in battle'],
   159: ['3 turni, niente sonno', 'Uproar', 'Attacca per 3 turni; nessuno può addormentarsi', 'Attacks for 3 turns; nobody can fall asleep'],
-  160: ['Sé Dif/D.Sp +1', 'Self Def/SpD +1', 'Accumula energia (fino a 3 volte) per Sfoghenergia e Introenergia: Difesa e Difesa Speciale +1 a ogni uso', 'Stockpiles (up to 3) for Spit Up and Swallow: Defense and Sp. Def +1 each time', { c: 'ef-su' }],
-  162: ['Cura (Accumulo)', 'Heals (Stockpile)', 'Recupera più PS quanto più ha accumulato', 'Restores more HP the more it has stockpiled', { c: 'ef-su', solo: 1 }],
-  164: [['Danni 1/16 a turno', 'Damage 1/16 per turn', 'Ogni turno toglie 1/16 dei PS a chi non è Ghiaccio', 'Each turn deals 1/16 HP to Pokémon that are not Ice', { c: 'ef-giu' }],
+  160: ['Utilizzatore Dif/D.Sp +1', 'User Def/SpD +1', 'Accumula energia (fino a 3 volte) per Sfoghenergia e Introenergia: Difesa e Difesa Speciale +1 a ogni uso', 'Stockpiles (up to 3) for Spit Up and Swallow: Defense and Sp. Def +1 each time', { c: 'ef-stat-su' }],
+  162: ['Cura (Accumulo)', 'Heals (Stockpile)', 'Recupera più PS quanto più ha accumulato', 'Restores more HP the more it has stockpiled', { solo: 1 }],
+  164: [['Danni 1/16 a turno', 'Damage 1/16 per turn', 'Ogni turno toglie 1/16 dei PS a chi non è Ghiaccio', 'Each turn deals 1/16 HP to Pokémon that are not Ice'],
     ['Bora non manca', 'Blizzard sure hit', 'Con la grandine Bora non manca mai', 'In hail Blizzard never misses'],
     ['5 turni', '5 turns', 'Grandine per 5 turni (8 con Rocciagelo)', 'Hail for 5 turns (8 with Icy Rock)']],
-  168: ['Va KO', 'User faints', 'Chi la usa va KO', 'The user faints', { c: 'ef-giu' }],
-  170: ['Fallisce se colpito', 'Fails if hit', 'Fallisce se chi la usa viene colpito prima', 'Fails if the user is hit first', { c: 'ef-giu' }],
+  168: ['Va KO', 'User faints', 'Chi la usa va KO', 'The user faints'],
+  170: ['Fallisce se colpito', 'Fails if hit', 'Fallisce se chi la usa viene colpito prima', 'Fails if the user is hit first'],
   171: ['×2 su paralizzato', '×2 vs paralysis', 'Doppia potenza se il bersaglio è paralizzato (e lo cura)', 'Double power against paralysis (and cures it)'],
   172: ['Attira gli attacchi', 'Draws attacks', 'Gli avversari attaccano solo chi la usa (lotte in doppio)', 'Foes target only the user (double battles)'],
   173: ['Mossa dal luogo', 'Move by terrain', 'Diventa una mossa diversa a seconda del luogo', 'Becomes a different move depending on the place'],
@@ -135,16 +135,16 @@ const SEQ = {
   176: ['Alleato ×1,5', 'Ally ×1.5', 'Rinforza la mossa del compagno (×1,5)', 'Boosts the partner\'s move (×1.5)'],
   177: ['Scambia strumenti', 'Swaps items', 'Scambia gli strumenti con il bersaglio', 'Swaps items with the target'],
   178: ['Copia l\'abilità', 'Copies ability', 'Prende l\'abilità del bersaglio', 'Copies the target\'s ability'],
-  179: ['Cura ½ il turno dopo', 'Heals ½ next turn', 'Alla fine del turno dopo recupera metà dei PS', 'Restores half HP at the end of the next turn', { c: 'ef-su' }],
+  179: ['Cura ½ il turno dopo', 'Heals ½ next turn', 'Alla fine del turno dopo recupera metà dei PS', 'Restores half HP at the end of the next turn'],
   180: ['Mossa di un compagno', 'Ally\'s move', 'Usa a caso una mossa di un altro Pokémon della squadra', 'Uses a random move of another party Pokémon'],
   183: ['Rimanda gli stati', 'Reflects status', 'Rimanda indietro le mosse di stato per un turno', 'Bounces status moves back this turn'],
   184: ['Recupera strumento', 'Recycles', 'Recupera lo strumento usato', 'Recovers a used item'],
   185: ['×2 se colpito prima', '×2 if hit first', 'Doppia potenza se nel turno è già stato colpito', 'Double power if hit earlier this turn'],
   186: ['Rompe gli schermi', 'Breaks screens', 'Distrugge Riflesso e Schermoluce', 'Breaks Reflect and Light Screen'],
-  188: ['Toglie strumento', 'Knocks off item', 'Fa cadere lo strumento del bersaglio (potenza ×1,5 se ne ha uno)', 'Knocks off the target\'s item (×1.5 power if it has one)', { c: 'ef-su' }],
+  188: ['Toglie strumento', 'Knocks off item', 'Fa cadere lo strumento del bersaglio (potenza ×1,5 se ne ha uno)', 'Knocks off the target\'s item (×1.5 power if it has one)'],
   191: ['Scambia abilità', 'Swaps abilities', 'Scambia le abilità con il bersaglio', 'Swaps abilities with the target'],
   192: ['Blocca mosse comuni', 'Imprison', 'Gli avversari non possono usare le mosse che conosce anche lui', 'Foes cannot use moves the user also knows'],
-  193: ['Cura i suoi stati', 'Cures own status', 'Cura scottatura, avvelenamento e paralisi', 'Cures its own burn, poison and paralysis', { c: 'ef-su' }],
+  193: ['Cura i suoi stati', 'Cures own status', 'Cura scottatura, avvelenamento e paralisi', 'Cures its own burn, poison and paralysis'],
   194: ['Rancore', 'Grudge', 'Se va KO, l\'ultima mossa di chi l\'ha colpito perde tutti i PP', 'If it faints, the attacker\'s move loses all PP'],
   195: ['Ruba mossa di stato', 'Snatch', 'Ruba l\'effetto della prossima mossa di stato avversaria', 'Steals the effect of the next status move'],
   197: ['Effetto dal luogo', 'Effect by place', 'Effetto aggiuntivo (30%) diverso a seconda del luogo', 'Added effect (30%) that depends on the place'],
@@ -156,11 +156,11 @@ const SEQ = {
   214: ['Perde Volante', 'Loses Flying', 'Per questo turno perde il tipo Volante', 'Loses the Flying type for this turn'],
   215: ['Gravità 5 turni', 'Gravity 5 turns', 'Per 5 turni tutti a terra, precisione più alta, niente mosse in volo', 'For 5 turns everyone is grounded, accuracy rises, no flying moves'],
   217: ['×2 su chi dorme', '×2 vs sleeping', 'Doppia potenza se il bersaglio dorme (e lo sveglia)', 'Double power against a sleeping target (wakes it)'],
-  220: ['Va KO, cura chi entra', 'Faints, heals next', 'Va KO; il Pokémon che entra è curato del tutto', 'Faints; the incoming Pokémon is fully healed', { c: 'ef-giu' }],
+  220: ['Va KO, cura chi entra', 'Faints, heals next', 'Va KO; il Pokémon che entra è curato del tutto', 'Faints; the incoming Pokémon is fully healed'],
   223: ['Supera Protezione', 'Breaks Protect', 'Colpisce anche chi usa Protezione e la annulla', 'Hits through Protect and lifts it'],
-  224: ['Mangia la bacca', 'Eats berry', 'Mangia la bacca del bersaglio e ne prende l\'effetto', 'Eats the target\'s berry and gets its effect', { c: 'ef-su' }],
-  225: ['Vel ×2 4 turni', 'Speed ×2', 'Raddoppia la Velocità della tua squadra per 4 turni', 'Doubles your side\'s Speed for 4 turns', { c: 'ef-su' }],
-  226: ['+2 a caso', '+2 random', 'Aumenta molto una statistica a caso', 'Sharply raises a random stat', { c: 'ef-su' }],
+  224: ['Mangia la bacca', 'Eats berry', 'Mangia la bacca del bersaglio e ne prende l\'effetto', 'Eats the target\'s berry and gets its effect'],
+  225: ['Vel ×2 4 turni', 'Speed ×2', 'Raddoppia la Velocità della tua squadra per 4 turni', 'Doubles your side\'s Speed for 4 turns'],
+  226: ['+2 a caso', '+2 random', 'Aumenta molto una statistica a caso', 'Sharply raises a random stat', { c: 'ef-stat-su' }],
   227: ['Restituisce ×1,5', 'Returns ×1.5', 'Restituisce 1,5 volte i danni subiti nel turno', 'Returns 1.5× the damage taken this turn'],
   228: ['Poi cambia', 'Then switches', 'Dopo l\'attacco torna nella squadra e ne entra un altro', 'Switches out after attacking'],
   230: ['×2 se agisce dopo', '×2 if last', 'Doppia potenza se agisce dopo il bersaglio', 'Double power if it moves after the target'],
@@ -178,9 +178,9 @@ const SEQ = {
   248: ['Solo se l\'altro attacca', 'If target attacks', 'Funziona solo se il bersaglio sta per usare una mossa d\'attacco', 'Works only if the target is about to attack'],
   249: ['Fiocchi tossici', 'Toxic Spikes', 'Avvelena chi entra nel campo avversario (2 strati: iperveleno)', 'Poisons foes that switch in (2 layers: badly)'],
   250: ['Scambia modifiche', 'Swaps stats', 'Scambia tutte le modifiche alle statistiche con il bersaglio', 'Swaps all stat changes with the target'],
-  251: ['Cura ogni turno', 'Heals each turn', 'Recupera 1/16 dei PS a ogni turno', 'Restores 1/16 HP each turn', { c: 'ef-su' }],
+  251: ['Cura ogni turno', 'Heals each turn', 'Recupera 1/16 dei PS a ogni turno', 'Restores 1/16 HP each turn'],
   252: ['Levita 5 turni', 'Levitates', 'Immune alle mosse Terra per 5 turni', 'Immune to Ground moves for 5 turns'],
-  254: ['Contraccolpo ¼ PS', 'Recoil ¼ HP', 'Perde 1/4 dei PS massimi', 'Loses 1/4 of max HP', { c: 'ef-giu', solo: 1 }],
+  254: ['Contraccolpo ¼ PS', 'Recoil ¼ HP', 'Perde 1/4 dei PS massimi', 'Loses 1/4 of max HP', { solo: 1 }],
   255: ['Sott\'acqua 1 turno', 'Dives 1 turn', 'Si immerge al primo turno (quasi intoccabile), attacca al secondo', 'Dives on the first turn (hard to hit), attacks on the second'],
   256: ['Sottoterra 1 turno', 'Digs 1 turn', 'Scava al primo turno (quasi intoccabile), attacca al secondo', 'Digs on the first turn (hard to hit), attacks on the second'],
   257: ['×2 su Sub', '×2 vs Dive', 'Doppia potenza su chi è sott’acqua per Sub', 'Double power against a target underwater (Dive)'],
@@ -192,7 +192,7 @@ const SEQ = {
   265: ['Solo sesso opposto', 'Opposite gender', 'Funziona solo sul sesso opposto', 'Works only on the opposite gender'],
   266: ['Rocce a chi entra', 'Rocks on entry', 'Danni (secondo il tipo Roccia) a chi entra nel campo avversario', 'Rock-type damage to foes that switch in'],
   268: ['Tipo dallo strumento', 'Type by item', 'Il tipo dipende dallo strumento tenuto', 'Its type depends on the held item'],
-  270: ['Va KO, cura chi entra', 'Faints, heals next', 'Va KO; il Pokémon che entra è curato del tutto (anche i PP)', 'Faints; the incoming Pokémon is fully healed (PP too)', { c: 'ef-giu' }],
+  270: ['Va KO, cura chi entra', 'Faints, heals next', 'Va KO; il Pokémon che entra è curato del tutto (anche i PP)', 'Faints; the incoming Pokémon is fully healed (PP too)'],
   272: ['Sparisce 1 turno', 'Vanishes 1 turn', 'Sparisce al primo turno, attacca al secondo superando Protezione', 'Vanishes on the first turn, strikes through Protect on the second'],
   278: ['Blocca mosse ad area', 'Wide Guard', 'Protegge la squadra dalle mosse ad area per un turno', 'Protects your side from spread moves this turn'],
   279: ['Media Dif/D.Sp', 'Averages defenses', 'Fa la media di Difesa e Difesa Speciale con il bersaglio', 'Averages Defense and Sp. Def with the target'],
@@ -216,14 +216,14 @@ const SEQ = {
   304: ['Azzera modifiche', 'Resets stats', 'Azzera le modifiche alle statistiche del bersaglio', 'Resets the target\'s stat changes'],
   306: ['Blocca le priorità', 'Quick Guard', 'Protegge la squadra dalle mosse con priorità per un turno', 'Protects your side from priority moves this turn'],
   307: ['Scambia posto', 'Swaps places', 'Scambia di posto con il compagno', 'Swaps places with its partner'],
-  309: ['Cura il bersaglio', 'Heals target', 'Il bersaglio recupera metà dei PS', 'The target restores half its HP', { c: 'ef-su', solo: 1 }],
+  309: ['Cura il bersaglio', 'Heals target', 'Il bersaglio recupera metà dei PS', 'The target restores half its HP', { solo: 1 }],
   311: ['Porta in volo', 'Sky Drop', 'Porta il bersaglio in volo al primo turno, lo fa cadere al secondo', 'Lifts the target on the first turn, drops it on the second'],
   313: ['Fa cambiare', 'Forces switch', 'Costringe il bersaglio a cambiare (in natura fa finire la lotta)', 'Forces the target to switch out (ends wild battles)'],
   314: ['Brucia la bacca', 'Burns berry', 'Distrugge la bacca del bersaglio', 'Destroys the target\'s berry'],
   315: ['Fa agire per ultimo', 'Quash', 'Il bersaglio agisce per ultimo nel turno', 'The target moves last this turn'],
   318: ['Copia i tipi', 'Copies types', 'Prende i tipi del bersaglio', 'Becomes the target\'s types'],
   319: ['×2 dopo un KO', '×2 after KO', 'Doppia potenza se un compagno è andato KO nel turno prima', 'Double power if an ally fainted last turn'],
-  320: ['Danni = suoi PS, va KO', 'HP damage, faints', 'Infligge danni pari ai suoi PS e va KO', 'Deals damage equal to its HP and faints', { c: 'ef-giu' }],
+  320: ['Danni = suoi PS, va KO', 'HP damage, faints', 'Infligge danni pari ai suoi PS e va KO', 'Deals damage equal to its HP and faints'],
   323: ['Dà lo strumento', 'Gives item', 'Dà il suo strumento al bersaglio', 'Gives its item to the target'],
   324: ['Combinabile', 'Combo', 'Usata con un\'altra Promessa nello stesso turno crea un effetto sul campo', 'Combined with another Pledge it creates a field effect'],
   325: ['Combinabile', 'Combo', 'Usata con un\'altra Promessa nello stesso turno crea un effetto sul campo', 'Combined with another Pledge it creates a field effect'],
@@ -240,32 +240,32 @@ const SEQ = {
 // dalla sequenza. opzioni come in SEQ, più via = niente etichette dai campi.
 const NOMI = {
   auroraveil: [['Fisici e speciali ½', 'Physical & special ½', 'Dimezza tutti i danni alla tua squadra per 5 turni (solo con la grandine)', 'Halves all damage to your side for 5 turns (hail only)']],
-  stickyweb: [['Vel −1 a chi entra', 'Spe −1 on entry', 'Chi entra nel campo avversario perde un livello di Velocità', 'Foes that switch in lose one Speed stage']],
+  stickyweb: [['Vel −1 a chi entra', 'Spe −1 on entry', 'Chi entra nel campo avversario perde un livello di Velocità', 'Foes that switch in lose one Speed stage', { c: 'ef-stat-giu' }]],
   eerieimpulse: [],
   kingsshield: [['Protezione', 'Protects', 'Si protegge dagli attacchi per un turno; chi lo tocca perde Attacco', 'Protects from attacks this turn; contact lowers the attacker\'s Attack']],
   spikyshield: [['Protezione', 'Protects', 'Si protegge per un turno; chi lo tocca perde 1/8 dei PS', 'Protects this turn; contact costs the attacker 1/8 HP']],
-  grassyterrain: [['Erba ↑', 'Grass ↑', 'Le mosse Erba di chi è a terra sono più forti', 'Grass moves of grounded Pokémon are stronger', { c: 'ef-su' }],
-    ['Cura a turno', 'Heals each turn', 'Chi è a terra recupera 1/16 dei PS a ogni turno', 'Grounded Pokémon restore 1/16 HP each turn', { c: 'ef-su' }],
+  grassyterrain: [['Erba ↑', 'Grass ↑', 'Le mosse Erba di chi è a terra sono più forti', 'Grass moves of grounded Pokémon are stronger'],
+    ['Cura a turno', 'Heals each turn', 'Chi è a terra recupera 1/16 dei PS a ogni turno', 'Grounded Pokémon restore 1/16 HP each turn'],
     ['5 turni', '5 turns', 'Campo Erboso per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Grassy Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
-  mistyterrain: [['Niente stati', 'No status', 'Chi è a terra non subisce problemi di stato né confusione', 'Grounded Pokémon cannot get status problems or confusion', { c: 'ef-su' }],
-    ['Drago ×0,5', 'Dragon ×0.5', 'Le mosse Drago contro chi è a terra fanno metà danni', 'Dragon moves deal half damage to grounded Pokémon', { c: 'ef-giu' }],
+  mistyterrain: [['Niente stati', 'No status', 'Chi è a terra non subisce problemi di stato né confusione', 'Grounded Pokémon cannot get status problems or confusion'],
+    ['Drago ×0,5', 'Dragon ×0.5', 'Le mosse Drago contro chi è a terra fanno metà danni', 'Dragon moves deal half damage to grounded Pokémon'],
     ['5 turni', '5 turns', 'Campo Nebbioso per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Misty Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
-  electerrain: [['Elettro ↑', 'Electric ↑', 'Le mosse Elettro di chi è a terra sono più forti', 'Electric moves of grounded Pokémon are stronger', { c: 'ef-su' }],
-    ['Niente sonno', 'No sleep', 'Chi è a terra non può addormentarsi', 'Grounded Pokémon cannot fall asleep', { c: 'ef-su' }],
+  electerrain: [['Elettro ↑', 'Electric ↑', 'Le mosse Elettro di chi è a terra sono più forti', 'Electric moves of grounded Pokémon are stronger'],
+    ['Niente sonno', 'No sleep', 'Chi è a terra non può addormentarsi', 'Grounded Pokémon cannot fall asleep'],
     ['5 turni', '5 turns', 'Campo Elettrico per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Electric Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
-  electricterrain: [['Elettro ↑', 'Electric ↑', 'Le mosse Elettro di chi è a terra sono più forti', 'Electric moves of grounded Pokémon are stronger', { c: 'ef-su' }],
-    ['Niente sonno', 'No sleep', 'Chi è a terra non può addormentarsi', 'Grounded Pokémon cannot fall asleep', { c: 'ef-su' }],
+  electricterrain: [['Elettro ↑', 'Electric ↑', 'Le mosse Elettro di chi è a terra sono più forti', 'Electric moves of grounded Pokémon are stronger'],
+    ['Niente sonno', 'No sleep', 'Chi è a terra non può addormentarsi', 'Grounded Pokémon cannot fall asleep'],
     ['5 turni', '5 turns', 'Campo Elettrico per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Electric Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
-  psychicterrain: [['Psico ↑', 'Psychic ↑', 'Le mosse Psico di chi è a terra sono più forti', 'Psychic moves of grounded Pokémon are stronger', { c: 'ef-su' }],
-    ['Niente priorità', 'No priority', 'Chi è a terra non può essere colpito da mosse con priorità', 'Grounded Pokémon cannot be hit by priority moves', { c: 'ef-su' }],
+  psychicterrain: [['Psico ↑', 'Psychic ↑', 'Le mosse Psico di chi è a terra sono più forti', 'Psychic moves of grounded Pokémon are stronger'],
+    ['Niente priorità', 'No priority', 'Chi è a terra non può essere colpito da mosse con priorità', 'Grounded Pokémon cannot be hit by priority moves'],
     ['5 turni', '5 turns', 'Campo Psichico per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Psychic Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
   magicroom: [['Niente strumenti 5 turni', 'No items 5 turns', 'Per 5 turni gli strumenti tenuti non hanno effetto', 'For 5 turns held items have no effect']],
-  partingshot: [['Att/A.Sp −1', 'Atk/SpA −1', 'Attacco −1, Attacco Speciale −1 al bersaglio', 'Attack −1, Sp. Atk −1 to the target', { c: 'ef-su' }],
+  partingshot: [['Att/A.Sp −1', 'Atk/SpA −1', 'Attacco −1, Attacco Speciale −1 al bersaglio', 'Attack −1, Sp. Atk −1 to the target', { c: 'ef-stat-giu' }],
     ['Poi cambia', 'Then switches', 'Dopo torna nella squadra e ne entra un altro', 'Then switches out']],
-  memento: [['Att/A.Sp −2', 'Atk/SpA −2', 'Attacco −2, Attacco Speciale −2 al bersaglio', 'Attack −2, Sp. Atk −2 to the target', { c: 'ef-su' }],
-    ['Va KO', 'User faints', 'Chi la usa va KO', 'The user faints', { c: 'ef-giu' }]],
-  shellsmash: [['Sé Att/A.Sp/Vel +2', 'Self Atk/SpA/Spe +2', 'Attacco +2, Attacco Speciale +2, Velocità +2 a chi la usa', 'Attack +2, Sp. Atk +2, Speed +2 to the user', { c: 'ef-su' }],
-    ['Sé Dif/D.Sp −1', 'Self Def/SpD −1', 'Difesa −1, Difesa Speciale −1 a chi la usa', 'Defense −1, Sp. Def −1 to the user', { c: 'ef-giu' }]],
+  memento: [['Att/A.Sp −2', 'Atk/SpA −2', 'Attacco −2, Attacco Speciale −2 al bersaglio', 'Attack −2, Sp. Atk −2 to the target', { c: 'ef-stat-giu' }],
+    ['Va KO', 'User faints', 'Chi la usa va KO', 'The user faints']],
+  shellsmash: [['Utilizzatore Att/A.Sp/Vel +2', 'User Atk/SpA/Spe +2', 'Attacco +2, Attacco Speciale +2, Velocità +2 a chi la usa', 'Attack +2, Sp. Atk +2, Speed +2 to the user', { c: 'ef-stat-su' }],
+    ['Utilizzatore Dif/D.Sp −1', 'User Def/SpD −1', 'Difesa −1, Difesa Speciale −1 a chi la usa', 'Defense −1, Sp. Def −1 to the user', { c: 'ef-stat-giu' }]],
   strengthsap: [['Cura = Att del bersaglio', 'Heals by target Atk', 'Recupera PS pari all\'Attacco del bersaglio, che perde un livello', 'Restores HP equal to the target\'s Attack, then lowers it']],
   freezedry: [['Superefficace su Acqua', 'Super effective on Water', 'È superefficace contro il tipo Acqua', 'Super effective against Water types']],
   multiattack: [['Tipo dal ROM', 'Type by Memory', 'Il tipo dipende dal ROM (Memoria) tenuto', 'Its type depends on the held Memory']],
@@ -274,13 +274,13 @@ const NOMI = {
   belch: [['Dopo una bacca', 'After a berry', 'Si può usare solo dopo aver mangiato una bacca', 'Usable only after eating a berry']],
   throatchop: [['Niente mosse sonore', 'No sound moves', 'Il bersaglio non può usare mosse sonore per 2 turni', 'The target cannot use sound moves for 2 turns']],
   bodypress: [['Usa la Difesa', 'Uses Defense', 'I danni si calcolano con la Difesa di chi la usa', 'Damage uses the user\'s Defense']],
-  steelbeam: [['Perde ½ PS', 'Loses ½ HP', 'Chi la usa perde metà dei PS massimi', 'The user loses half its max HP', { c: 'ef-giu' }]],
-  lifedew: [['Cura 25% (+alleato)', 'Heals 25% (+ally)', 'Recupera 1/4 dei PS a chi la usa e al compagno', 'Restores 1/4 HP to the user and its partner', { c: 'ef-su', solo: 1 }]],
-  shoreup: [['Cura (sabbia ⅔)', 'Heals (sand ⅔)', 'Recupera metà dei PS, 2/3 con la tempesta di sabbia', 'Restores half HP, 2/3 in a sandstorm', { c: 'ef-su', solo: 1 }]],
+  steelbeam: [['Perde ½ PS', 'Loses ½ HP', 'Chi la usa perde metà dei PS massimi', 'The user loses half its max HP']],
+  lifedew: [['Cura 25% (+alleato)', 'Heals 25% (+ally)', 'Recupera 1/4 dei PS a chi la usa e al compagno', 'Restores 1/4 HP to the user and its partner', { solo: 1 }]],
+  shoreup: [['Cura (sabbia ⅔)', 'Heals (sand ⅔)', 'Recupera metà dei PS, 2/3 con la tempesta di sabbia', 'Restores half HP, 2/3 in a sandstorm', { solo: 1 }]],
   grassyglide: [['Priorità sul Campo Erboso', 'Priority on Grassy', 'Ha priorità +1 sul Campo Erboso', 'Has +1 priority on Grassy Terrain']],
-  meteorbeam: [['Carica (A.Sp +1)', 'Charges (SpA +1)', 'Al primo turno si carica alzando l\'Attacco Speciale, attacca al secondo', 'Charges on the first turn raising Sp. Atk, attacks on the second']],
-  electroshot: [['Carica (A.Sp +1)', 'Charges (SpA +1)', 'Al primo turno si carica alzando l\'Attacco Speciale; con la pioggia attacca subito', 'Charges on the first turn raising Sp. Atk; attacks at once in rain']],
-  burningjealousy: [['Scotta chi è salito', 'Burns if boosted', 'Scotta i bersagli a cui sono salite le statistiche in questo turno', 'Burns targets whose stats rose this turn', { c: 'ef-bru', via: 1 }]],
+  meteorbeam: [['Carica (A.Sp +1)', 'Charges (SpA +1)', 'Al primo turno si carica alzando l\'Attacco Speciale, attacca al secondo', 'Charges on the first turn raising Sp. Atk, attacks on the second', { c: 'ef-stat-su' }]],
+  electroshot: [['Carica (A.Sp +1)', 'Charges (SpA +1)', 'Al primo turno si carica alzando l\'Attacco Speciale; con la pioggia attacca subito', 'Charges on the first turn raising Sp. Atk; attacks at once in rain', { c: 'ef-stat-su' }]],
+  burningjealousy: [['Scotta chi è salito', 'Burns if boosted', 'Scotta i bersagli a cui sono salite le statistiche in questo turno', 'Burns targets whose stats rose this turn', { via: 1 }]],
   temperflare: [['×2 se l\'ultima è fallita', '×2 after a fail', 'Doppia potenza se la mossa precedente è fallita', 'Double power if the previous move failed']],
   stompingtantrum: [['×2 se l\'ultima è fallita', '×2 after a fail', 'Doppia potenza se la mossa precedente è fallita', 'Double power if the previous move failed']],
   lashout: [['×2 se ha perso stat', '×2 if stats fell', 'Doppia potenza se nel turno gli sono calate le statistiche', 'Double power if its stats fell this turn']],
@@ -289,7 +289,8 @@ const NOMI = {
   terablast: [],
   icespinner: [['Toglie il campo', 'Removes terrain', 'Toglie il campo (Erboso, Elettrico...) in gioco', 'Removes any active terrain']],
   aurawheel: [['Tipo da Morpeko', 'Type by form', 'Elettro o Buio a seconda della forma di Morpeko', 'Electric or Dark depending on Morpeko\'s form']],
-  scaleshot: [['Sé Dif −1, Vel +1', 'Self Def −1, Spe +1', 'Dopo l\'ultimo colpo: Difesa −1 e Velocità +1 a chi la usa', 'After the last hit: user\'s Defense −1 and Speed +1']],
+  scaleshot: [['Utilizzatore Vel +1', 'User Spe +1', 'Dopo l\'ultimo colpo: Velocità +1 a chi la usa', 'After the last hit: user\'s Speed +1', { c: 'ef-stat-su' }],
+    ['Utilizzatore Dif −1', 'User Def −1', 'Dopo l\'ultimo colpo: Difesa −1 a chi la usa', 'After the last hit: user\'s Defense −1', { c: 'ef-stat-giu' }]],
 };
 
 const norma = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -319,60 +320,60 @@ export function effettiMossa(d, nomeEn, l = 0) {
     const iper = d.stato === 5 && d.statoTurni === 15;
     const testo = iper ? ['Iperavvelena', 'Badly poisons'][l] : st[1 + l];
     const prob = danno ? perc(d.probEffetto) : '';
-    add(testo + prob, st[0], (iper ? ['Iperavvelenamento', 'Bad poison'][l] : st[3 + l]) + (prob ? ` (${prob.trim()} ${['di probabilità', 'chance'][l]})` : ''));
+    add(testo + prob, 'ef-neu', (iper ? ['Iperavvelenamento', 'Bad poison'][l] : st[3 + l]) + (prob ? ` (${prob.trim()} ${['di probabilità', 'chance'][l]})` : ''));
   }
   if (d.sequenza === 36 && d.probEffetto) {
     const s = SEQ[36];
-    add(s[l] + perc(d.probEffetto), 'ef-bru', s[2 + l] + ` (${d.probEffetto}%)`);
+    add(s[l] + perc(d.probEffetto), 'ef-neu', s[2 + l] + ` (${d.probEffetto}%)`);
   }
   if (!via) {
     // tentennamento, brutti colpi, colpi multipli
     if (d.tentennamento) add(['Tentenna', 'Flinch'][l] + perc(d.tentennamento), 'ef-neu',
       ['Il bersaglio tentenna (salta il turno se colpito prima di agire)', 'The target flinches (loses its turn if hit before moving)'][l] + perc(d.tentennamento));
-    if (d.brutto >= 3) add(['Sempre brutto colpo', 'Always crits'][l], 'ef-su', ['È sempre un brutto colpo', 'Always lands a critical hit'][l]);
-    else if (d.brutto > 0) add(['Brutto colpo +', 'High crit'][l], 'ef-su', ['Probabilità di brutto colpo più alta', 'High critical-hit ratio'][l]);
+    if (d.brutto >= 3) add(['Sempre brutto colpo', 'Always crits'][l], 'ef-neu', ['È sempre un brutto colpo', 'Always lands a critical hit'][l]);
+    else if (d.brutto > 0) add(['Brutto colpo +', 'High crit'][l], 'ef-neu', ['Probabilità di brutto colpo più alta', 'High critical-hit ratio'][l]);
     if (d.colpi && d.sequenza !== 154 && d.sequenza !== 104) {
       const [a, b] = d.colpi;
       add(a === b ? `${a} ${['colpi', 'hits'][l]}` : `${a}–${b} ${['colpi', 'hits'][l]}`, 'ef-neu',
         a === b ? [`Colpisce ${a} volte`, `Hits ${a} times`][l] : [`Colpisce da ${a} a ${b} volte`, `Hits ${a} to ${b} times`][l]);
     }
     // assorbe / contraccolpo / cura
-    if (d.assorbe > 0) add(`${['Assorbe', 'Drains'][l]} ${d.assorbe}%`, 'ef-su', ['Recupera il {n}% dei danni inflitti', 'Restores {n}% of the damage dealt'][l].replace('{n}', d.assorbe));
-    if (d.assorbe < 0) add(`${['Contraccolpo', 'Recoil'][l]} ${-d.assorbe}%`, 'ef-giu', ['Subisce il {n}% dei danni inflitti', 'Takes {n}% of the damage dealt'][l].replace('{n}', -d.assorbe));
-    if (d.cura > 0 && d.cura <= 100) add(`${['Cura', 'Heals'][l]} ${d.cura}%`, 'ef-su', ['Recupera il {n}% dei PS massimi', 'Restores {n}% of max HP'][l].replace('{n}', d.cura));
-    // modifiche delle statistiche: a chi la usa (segnato «Sé») o al bersaglio
+    if (d.assorbe > 0) add(`${['Assorbe', 'Drains'][l]} ${d.assorbe}%`, 'ef-neu', ['Recupera il {n}% dei danni inflitti', 'Restores {n}% of the damage dealt'][l].replace('{n}', d.assorbe));
+    if (d.assorbe < 0) add(`${['Contraccolpo', 'Recoil'][l]} ${-d.assorbe}%`, 'ef-neu', ['Subisce il {n}% dei danni inflitti', 'Takes {n}% of the damage dealt'][l].replace('{n}', -d.assorbe));
+    if (d.cura > 0 && d.cura <= 100) add(`${['Cura', 'Heals'][l]} ${d.cura}%`, 'ef-neu', ['Recupera il {n}% dei PS massimi', 'Restores {n}% of max HP'][l].replace('{n}', d.cura));
+    // modifiche delle statistiche: a chi la usa (segnato «Utilizzatore») o al bersaglio
     for (const chi of [true, false]) {
       const gruppo = (d.modifiche ?? []).filter((m) => m.aChiLaUsa === chi);
       if (!gruppo.length) continue;
-      // un'etichetta per chi e per effetto (buono / cattivo): «Sé Dif/D.Sp −1», «Sé Att +1, Vel +2»
+      // un'etichetta per chi e per effetto (buono / cattivo): «Utilizzatore Dif/D.Sp −1», «Utilizzatore Att +1, Vel +2»
       for (const buono of [true, false]) {
         const ms = gruppo.filter((m) => (chi ? m.livelli > 0 : m.livelli < 0) === buono).sort((x, y) => x.stat - y.stat);
         if (!ms.length) continue;
         const prob = danno ? perc(ms[0].prob) : '';
         const segno = (liv) => `${liv > 0 ? '+' : '−'}${Math.abs(liv)}`;
-        const pre = chi ? ['Sé ', 'Self '][l] : !buono ? ['Bers. ', 'Foe '][l] : '';
+        const pre = chi ? ['Utilizzatore ', 'User '][l] : !buono ? ['Bers. ', 'Foe '][l] : '';
         const uguali = ms.every((m) => m.livelli === ms[0].livelli);
         const testo = uguali ? `${ms.map((m) => STAT[l][m.stat]).join('/')} ${segno(ms[0].livelli)}`
           : ms.map((m) => `${STAT[l][m.stat]} ${segno(m.livelli)}`).join(', ');
         const lungo = ms.map((m) => `${STAT_LUNGHE[l][m.stat]} ${segno(m.livelli)}`).join(', ');
-        add(`${pre}${testo}${prob}`, buono ? 'ef-su' : 'ef-giu',
+        add(`${pre}${testo}${prob}`, chi === buono ? 'ef-stat-su' : 'ef-stat-giu',
           `${lungo} ${chi ? ['a chi la usa', 'to the user'][l] : ['al bersaglio', 'to the target'][l]}${prob ? ` (${prob.trim()})` : ''}`);
       }
     }
     // priorità
-    if (d.priorita) add(`${['Priorità', 'Priority'][l]} ${d.priorita > 0 ? '+' : '−'}${Math.abs(d.priorita)}`, d.priorita > 0 ? 'ef-su' : 'ef-giu',
+    if (d.priorita) add(`${['Priorità', 'Priority'][l]} ${d.priorita > 0 ? '+' : '−'}${Math.abs(d.priorita)}`, 'ef-neu',
       d.priorita > 0 ? ['Agisce prima delle mosse normali', 'Moves before normal moves'][l] : ['Agisce dopo le mosse normali', 'Moves after normal moves'][l]);
   }
   // effetto dello script (sequenza) o della mossa
   // una sequenza può avere più etichette (il meteo: cosa potenzia, cosa indebolisce, quanto dura)
   for (const e of nome ?? (seqOk && d.sequenza !== 36 ? (Array.isArray(seq[0]) ? seq : [seq]) : [])) {
-    const c = e[4]?.c || (e[4]?.se ? 'ef-su' : 'ef-neu');
+    const c = e[4]?.c || 'ef-neu';
     add(e[l], c, e[2 + l]);
   }
   // area
-  if (d.bersaglio === 4) add(['Area +alleato', 'Spread +ally'][l], 'ef-area', ['Colpisce tutti i Pokémon vicini, anche il compagno', 'Hits all adjacent Pokémon, including the partner'][l]);
-  else if (d.bersaglio === 5 && danno) add(['Area', 'Spread'][l], 'ef-area', ['Colpisce tutti gli avversari vicini', 'Hits all adjacent foes'][l]);
-  else if (d.bersaglio === 5) add(['Su entrambi', 'Both foes'][l], 'ef-area', ['Agisce su tutti gli avversari vicini', 'Affects all adjacent foes'][l]);
-  else if (d.bersaglio === 8) add(['Tutti in campo', 'Everyone'][l], 'ef-area', ['Agisce su tutti i Pokémon in campo', 'Affects every Pokémon on the field'][l]);
+  if (d.bersaglio === 4) add(['Area +alleato', 'Spread +ally'][l], 'ef-neu', ['Colpisce tutti i Pokémon vicini, anche il compagno', 'Hits all adjacent Pokémon, including the partner'][l]);
+  else if (d.bersaglio === 5 && danno) add(['Area', 'Spread'][l], 'ef-neu', ['Colpisce tutti gli avversari vicini', 'Hits all adjacent foes'][l]);
+  else if (d.bersaglio === 5) add(['Su entrambi', 'Both foes'][l], 'ef-neu', ['Agisce su tutti gli avversari vicini', 'Affects all adjacent foes'][l]);
+  else if (d.bersaglio === 8) add(['Tutti in campo', 'Everyone'][l], 'ef-neu', ['Agisce su tutti i Pokémon in campo', 'Affects every Pokémon on the field'][l]);
   return out;
 }
