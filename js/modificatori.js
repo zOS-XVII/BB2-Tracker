@@ -67,7 +67,8 @@ const SFERE = {   // Adamasfera, Splendisfera, Grigiosfera: ×1,2 ai tipi del le
 };
 
 // ---- abilità che cambiano il tipo delle mosse Normali (×1,2)
-const PELLI = { aerilate: T.flying, pixilate: T.fairy, refrigerate: T.ice, galvanize: T.electric };
+// dragonize: abilità nuova di BB2 («Boosts Normal moves and makes them Dragon type»), come le altre «-pelle»
+const PELLI = { aerilate: T.flying, pixilate: T.fairy, refrigerate: T.ice, galvanize: T.electric, dragonize: T.dragon };
 // abilità che potenziano un tipo quando i PS sono a un terzo o meno
 const AFFANNO = { blaze: T.fire, torrent: T.water, overgrow: T.grass, swarm: T.bug };
 
@@ -145,11 +146,13 @@ export function modMossa(m, att, dif, efficacia) {
   switch (ab) {
     case 'technician': if (m.pot <= 60) per('att', 'ab', 1.5); break;
     case 'strongjaw': if (MORSO.has(n)) per('att', 'ab', 1.5); break;
-    case 'ironfist': if (PUGNI.has(n)) per('att', 'ab', 1.2); break;
+    // thunderfist (BB2): «Absorbs Electric moves. Boosts punching moves.» = Assorbivolt + Ferropugno
+    case 'ironfist': case 'thunderfist': if (PUGNI.has(n)) per('att', 'ab', 1.2); break;
     case 'megalauncher': if (IMPULSI.has(n)) per('att', 'ab', 1.5); break;
     case 'toughclaws': if (tocca) per('att', 'ab', 1.3); break;
     case 'sharpness': if (TAGLIO.has(n)) per('att', 'ab', 1.5); break;
-    case 'punkrock': if (SUONO.has(n)) per('att', 'ab', 1.3); break;
+    // stunshock (BB2, Toxtricity Giga): «Boosts sound moves. Its contact moves may poison.» = la parte d'attacco di Punk Rock
+    case 'punkrock': case 'stunshock': if (SUONO.has(n)) per('att', 'ab', 1.3); break;
     case 'reckless': if (CONTRACCOLPO.has(n)) per('att', 'ab', 1.2); break;
     case 'sheerforce': if (m.secondario) per('att', 'ab', 1.3); break;
     case 'steelworker': case 'steelyspirit': if (tipo === T.steel) per('att', 'ab', 1.5); break;
@@ -187,9 +190,10 @@ export function modMossa(m, att, dif, efficacia) {
     switch (dab) {
       case 'levitate': if (tipo === T.ground) zero(); break;
       case 'flashfire': case 'wellbakedbody': if (tipo === T.fire) zero(); break;
-      case 'waterabsorb': case 'stormdrain': if (tipo === T.water) zero(); break;
+      // stormcommander (BB2): «Draws Water moves» come Acquascolo
+      case 'waterabsorb': case 'stormdrain': case 'stormcommander': if (tipo === T.water) zero(); break;
       case 'dryskin': if (tipo === T.water) zero(); else if (tipo === T.fire) per('dif', 'ab', 1.25); break;
-      case 'voltabsorb': case 'lightningrod': case 'motordrive': if (tipo === T.electric) zero(); break;
+      case 'voltabsorb': case 'lightningrod': case 'motordrive': case 'thunderfist': if (tipo === T.electric) zero(); break;
       case 'sapsipper': if (tipo === T.grass) zero(); break;
       case 'eartheater': if (tipo === T.ground) zero(); break;
       case 'soundproof': if (SUONO.has(n)) zero(); break;
@@ -200,6 +204,8 @@ export function modMossa(m, att, dif, efficacia) {
       case 'waterbubble': if (tipo === T.fire) per('dif', 'ab', 0.5); break;
       case 'purifyingsalt': if (tipo === T.ghost) per('dif', 'ab', 0.5); break;
       case 'fluffy': if (tocca) per('dif', 'ab', 0.5); if (tipo === T.fire) per('dif', 'ab', 2); break;
+      // auraguard (BB2): «Halves damage from contact moves»
+      case 'auraguard': if (tocca) per('dif', 'ab', 0.5); break;
       case 'filter': case 'solidrock': case 'prismarmor': if (eff > 1) per('dif', 'ab', 0.75); break;
       case 'multiscale': case 'shadowshield': if (dif.psMax && dif.ps === dif.psMax) per('dif', 'ab', 0.5); break;
       case 'icescales': if (m.cat === 2) per('dif', 'ab', 0.5); break;
