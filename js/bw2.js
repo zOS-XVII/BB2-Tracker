@@ -173,7 +173,11 @@ export class LettoreBW2 {
     // distingue dall'indirizzo della sua struttura di lotta
     p.slotLotta = ind;
     p.livello = u16(b, 0x18) & 0xff || p.livello;
-    p.stato = u32(b, 0x20);
+    // problemi di stato: una condizione da 4 byte per stato (0 = assente) a 0x20 paralisi, 0x24 sonno, 0x28 congelamento,
+    // 0x2C scottatura, 0x30 veleno (verificato in emulatore su BB2); Tossina ha un valore diverso da 1 al posto del veleno
+    p.stato = 0;
+    for (let s = 1; s <= 5; s++) if (u32(b, 0x1c + s * 4)) { p.stato = s; break; }
+    p.tossico = p.stato === 5 && u32(b, 0x30) > 1;
     p.stat = [psMax, u16(b, 0xee), u16(b, 0xf0), u16(b, 0xf2), u16(b, 0xf4), u16(b, 0xf6)];
     const stadi = [...b.subarray(0xfc, 0xfc + 7)].map((x) => x - 6);
     p.stadi = stadi.every((x) => x >= -6 && x <= 6) ? stadi : null;

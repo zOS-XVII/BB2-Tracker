@@ -81,7 +81,11 @@ export function leggiPkm(c) {
     livelloIncontro: c[0x84] & 0x7f,
   };
   if (c.length >= DIM_PKM) {
-    p.stato = dv.getUint32(0x88, true);
+    // stato a bit come nei giochi (0-2 sonno, 3 veleno, 4 scottatura, 5 congelamento, 6 paralisi, 7 tossina) ->
+    // stesso numero della lotta (bw2.js): 1 paralisi, 2 sonno, 3 congelamento, 4 scottatura, 5 veleno
+    const s = dv.getUint32(0x88, true);
+    p.stato = s & 7 ? 2 : s & 0x40 ? 1 : s & 0x20 ? 3 : s & 0x10 ? 4 : s & 0x88 ? 5 : 0;
+    p.tossico = !!(s & 0x80);
     p.livello = c[0x8c];
     p.ps = dv.getUint16(0x8e, true);
     p.psMax = dv.getUint16(0x90, true);

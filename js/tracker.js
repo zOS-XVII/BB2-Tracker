@@ -310,16 +310,10 @@ export function avviaTracker(fonte, dati, el, extra) {
     return ab != null && /^(Protean|Libero)$/i.test(N.abilita(ab, 'en') ?? '');
   };
 
-  /**
-   * Problema di stato in lotta (u32 a 0x20 della struttura di lotta). Due modi possibili, finché non è verificato sul
-   * gioco vero: numero (1 paralisi, 2 sonno, 3 congelamento, 4 scottatura, 5 veleno, come i giochi di quinta
-   * generazione) o bit come nei dati del Pokémon (0x40 paralisi, 0x10 scottatura, 0x20 congelamento, 0x08/0x80 veleno).
-   */
+  /** Problema di stato in lotta: numero da bw2.js (1 paralisi, 2 sonno, 3 congelamento, 4 scottatura, 5 veleno). */
   function statoDi(p) {
-    const v = (p?.stato ?? 0) >>> 0;
-    if (!v) return null;
-    if ((v & 7) === 0) return v & 0x40 ? 'par' : v & 0x10 ? 'bru' : v & 0x20 ? 'con' : v & 0x88 ? 'avv' : null;
-    return [null, 'par', 'son', 'con', 'bru', 'avv'][v & 7] ?? null;
+    const v = p?.stato ?? 0;
+    return [null, 'par', 'son', 'con', 'bru', 'avv'][v] ?? null;
   }
   const chipStato = (p) => {
     const s = oss.inLotta ? statoDi(p) : null;
