@@ -22,7 +22,12 @@ const ETICHETTE = {
   warp: ['Warp Ride', 'Warp Ride'],
   segreti: ['Segreti', 'Secrets'],
   pokedex: ['Pokédex', 'Pokédex'],
-  statBase: ['Statistiche base', 'Base stats'],
+  mostra: ['Mostra', 'Show'],
+  formeBase: ['Normali', 'Regular'],
+  formeMega: ['Mega', 'Mega'],
+  formeGiga: ['Gigamax', 'Gigantamax'],
+  formeAltre: ['Altre forme', 'Other forms'],
+  formeAltreSp: ['Archeorisveglio, Zacian e Zamazenta Re, forme di lotta (Aegislash Spada, Wishiwashi Banco, Greninja di Ash…)', 'Primal, Crowned Zacian and Zamazenta, battle forms (Blade Aegislash, School Wishiwashi, Ash-Greninja…)'],
   dexnav: ['DexNav', 'DexNav'],
   fonte: ['Dati dalla guida di', 'Data from the guide by'],
   // filtri
@@ -121,6 +126,8 @@ const stato = {
   dexQ: '', dexTipo: null, dexOrd: { k: 'd', dir: 1 },
   // filtro per voto delle statistiche base: quale statistica ('b' = totale, 0-5) e quali lettere (vuoto = tutte)
   dexVotoK: 'b', dexVoti: [],
+  // gruppi di forme nascosti nel Pokédex ('mega', 'giga', 'altre'; 'base' = le forme normali)
+  dexNascoste: [],
   selvQ: '', selvTipo: null,
   lr: 25, n: 5,           // calcolatore del DexNav
   daGioco: {},            // scelte lette dal gioco dal tracker (starter, stagione)
@@ -712,7 +719,7 @@ function righeDex(d) {
   const q = stato.dexQ.trim().toLowerCase().replace(/^#/, '');
   const t = stato.dexTipo;
   const num = /^\d+$/.test(q) ? +q : null;
-  const passa = (m) => (t == null || m.t.includes(t)) && votoOk(m) && (!q || (num != null ? m.d === num : testoDex(d, m).includes(q)));
+  const passa = (m) => (t == null || m.t.includes(t)) && votoOk(m) && !stato.dexNascoste.includes(gruppoForma(m)) && (!q || (num != null ? m.d === num : testoDex(d, m).includes(q)));
   let r = D.mons;
   const { k, dir } = stato.dexOrd;
   if (k !== 'd' || dir !== 1) {
@@ -725,6 +732,14 @@ function testoDex(d, m) {
   const D = d.G.dex;
   return [m.n, d.t(m.n), ...m.t.flatMap((t) => [D.types[t], d.t(D.types[t])]),
     ...[...m.a, m.h ?? 0].filter(Boolean).flatMap((a) => [D.abilities[a]?.[0] ?? '', d.t(D.abilities[a]?.[0])])].join(' ').toLowerCase();
+}
+/** Gruppo della forma per il filtro «Mostra»: normali, Mega (anche Necrozma Ultra e Terapagos Astrale), Gigamax, altre
+ *  (Archeorisveglio, i Re di spada e scudo e le forme che si prendono in lotta). */
+const GRUPPI_FORMA = ['base', 'mega', 'giga', 'altre'];
+function gruppoForma(m) {
+  if (!m.tag) return 'base';
+  if (m.tag === 'Mega') return /^Gigantamax /.test(m.n) ? 'giga' : 'mega';
+  return 'altre';
 }
 /** Filtro delle statistiche base: il voto (D-S) della statistica scelta è tra le lettere scelte. */
 const valoreVoto = (m) => (stato.dexVotoK === 'b' ? totale(m) : m.s[stato.dexVotoK]);
@@ -750,9 +765,12 @@ function pokedex(d) {
     .map(([v, s]) => `<option value="${v}"${String(stato.dexVotoK) === v ? ' selected' : ''}>${d.e(s)}</option>`).join('');
   const chipVoti = chip('data-g-dexvoto=""', d.e(d.l('tutti')), !stato.dexVoti.length) + ['S', 'A', 'B', 'C', 'D'].map((l) =>
     chip(`data-g-dexvoto="${l}"`, l, stato.dexVoti.includes(l), `--c:${COLORI_VOTO[l]};--ink:${testoSu(COLORI_VOTO[l])}`)).join('');
+  const nomiForma = { base: 'formeBase', mega: 'formeMega', giga: 'formeGiga', altre: 'formeAltre' };
+  const chipForme = GRUPPI_FORMA.map((g) => chip(`data-g-dexforma="${g}"${g === 'altre' ? ` title="${d.e(d.l('formeAltreSp'))}"` : ''}`,
+    d.e(d.l(nomiForma[g])), !stato.dexNascoste.includes(g))).join('');
   const elenco = righe.map(({ m, ok }) => `<div class="g-dex-voce${ok ? '' : ' g-noq'}" data-k="${d.e(m.k)}">${d.link('pokemon', m.k,
     `<span class="g-dex-num smorto">#${String(m.d).padStart(3, '0')}</span><span class="g-icona">${icona(d, m.k, m.i)}</span>` +
-    `<span class="g-dex-nome">${d.te(m.n)}${m.tag ? ` <span class="g-et g-tag">${d.e(m.tag)}</span>` : ''}</span>` +
+    `<span class="g-dex-nome">${d.te(m.n)}${m.tag ? ` <span class="g-et g-tag">${d.e(gruppoForma(m) === 'giga' ? 'Gigamax' : m.tag)}</span>` : ''}</span>` +
     // i tipi come riquadri (non cliccabili: la riga intera porta già alla pagina del Pokémon)
     `<span class="g-dex-tipi">${m.t.map((t) => `<span class="tipo" style="--c:${colore(d, t)}">${d.te(D.types[t])}</span>`).join('')}</span>` +
     `<span class="g-val">${valoreDex(m)}</span>`)}</div>`).join('');
@@ -766,6 +784,7 @@ function pokedex(d) {
           <button type="button" class="g-chip" data-g-dexdir>${stato.dexOrd.dir > 0 ? '↑' : '↓'}</button>
           <span class="smorto g-piccolo"><span data-g-conta>${conta}</span> ${d.e(d.l('pokemonT'))}</span></div>
         <div class="g-gruppo g-dex-tipi">${chipTipi}</div>
+        <div class="g-gruppo g-dex-forme"><span class="smorto">${d.e(d.l('mostra'))}</span>${chipForme}</div>
         <div class="g-gruppo g-dex-voti"><span class="smorto">${d.e(d.l('statBase'))}</span><select class="g-select" data-g-dexvotok>${opzVoto}</select>${chipVoti}</div>
       </div>
       <div class="g-box g-dex-elenco" data-g-dexelenco>${elenco}</div>
@@ -1260,7 +1279,7 @@ function paginaPokemon(d, id) {
   const testa = `<section class="g-box g-testa-mon"><div class="g-corpo g-testa-mon-in">
     <span class="g-grande">${d.ctx.spriteGrande?.(p.k) ?? d.img(p.i, 'g-big')}</span>
     <div class="g-testa-mon-dati">
-      ${titoloPagina(d, p.n, p.tag ? ` <span class="g-et g-tag">${d.e(p.tag)}</span>` : '')}
+      ${titoloPagina(d, p.n, p.tag ? ` <span class="g-et g-tag">${d.e(gruppoForma(p) === 'giga' ? 'Gigamax' : p.tag)}</span>` : '')}
       <div>${tipi(d, p.t)}</div>
       <div class="g-piccolo"><span class="smorto">${d.e(d.l('num'))} ${p.d} · ${d.e(d.l('totale'))} ${tot}</span> ${etVoto(tot, true)}</div>
       ${forme.length > 1 ? `<div class="g-varianti">${forme.map((f) => `<span class="g-forma${f.k === p.k ? ' g-corrente' : ''}">${d.link('pokemon', f.k, d.te(f.n))}</span>`).join('')}</div>` : ''}
@@ -1639,7 +1658,7 @@ function collega(pag, ctx) {
       nomi.setAttribute('aria-pressed', String(m.classList.contains('g-tutti-nomi')));
       return;
     }
-    const el = ev.target.closest?.('[data-g-imposta],[data-g-scegli],[data-g-tier],[data-g-vai],[data-g-dextipo],[data-g-dexvoto],[data-g-dexdir],[data-g-dn-n],[data-g-selvtipo]');
+    const el = ev.target.closest?.('[data-g-imposta],[data-g-scegli],[data-g-tier],[data-g-vai],[data-g-dextipo],[data-g-dexvoto],[data-g-dexforma],[data-g-dexdir],[data-g-dn-n],[data-g-selvtipo]');
     if (!el || !pag.contains(el)) return;
     const ds = el.dataset;
     if (ds.gImposta != null) {
@@ -1661,6 +1680,11 @@ function collega(pag, ctx) {
     } else if (ds.gDextipo != null) {
       const t = ds.gDextipo === '' ? null : +ds.gDextipo;
       stato.dexTipo = stato.dexTipo === t ? null : t;
+      aggiornaDex(pag, ctx);
+    } else if (ds.gDexforma != null) {
+      // ogni gruppo di forme si mostra o si nasconde da solo
+      const g = ds.gDexforma;
+      stato.dexNascoste = stato.dexNascoste.includes(g) ? stato.dexNascoste.filter((x) => x !== g) : [...stato.dexNascoste, g];
       aggiornaDex(pag, ctx);
     } else if (ds.gDexvoto != null) {
       // più lettere insieme (es. S e A); «Tutto» toglie il filtro
@@ -1787,6 +1811,7 @@ function aggiornaDex(pag, ctx) {
     const l = b.dataset.gDexvoto;
     b.setAttribute('aria-pressed', String(l ? stato.dexVoti.includes(l) : !stato.dexVoti.length));
   });
+  box.querySelectorAll('[data-g-dexforma]').forEach((b) => b.setAttribute('aria-pressed', String(!stato.dexNascoste.includes(b.dataset.gDexforma))));
   const selv = box.querySelector('[data-g-dexvotok]');
   if (selv) selv.value = String(stato.dexVotoK);
 }
