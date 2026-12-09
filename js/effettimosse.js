@@ -85,7 +85,9 @@ const SEQ = {
   109: ['Maledizione', 'Curse', 'Spettro: perde 1/2 dei PS e il bersaglio perde 1/4 a turno. Altri: Att e Dif +1, Vel −1', 'Ghost: loses 1/2 HP, target loses 1/4 per turn. Others: Atk and Def +1, Spe −1', { solo: 1 }],
   111: ['Protezione', 'Protects', 'Si protegge dalle mosse per un turno (di fila può fallire)', 'Protects from moves this turn (may fail if repeated)'],
   112: ['Punte', 'Spikes', 'Danni a chi entra nel campo avversario (fino a 3 strati)', 'Damages foes that switch in (up to 3 layers)'],
-  115: ['Sabbia 5 turni', 'Sand 5 turns', 'Tempesta di sabbia per 5 turni', 'Sandstorm for 5 turns'],
+  115: [['Danni 1/16 a turno', 'Damage 1/16 per turn', 'Ogni turno toglie 1/16 dei PS a chi non è Roccia, Terra o Acciaio', 'Each turn deals 1/16 HP to Pokémon that are not Rock, Ground or Steel', { c: 'ef-giu' }],
+    ['Roccia D.Sp ×1,5', 'Rock SpD ×1.5', 'La Difesa Speciale dei Pokémon Roccia è ×1,5', 'Rock-type Pokémon get ×1.5 Sp. Def', { c: 'ef-su' }],
+    ['5 turni', '5 turns', 'Tempesta di sabbia per 5 turni (8 con Roccialiscia)', 'Sandstorm for 5 turns (8 with Smooth Rock)']],
   116: ['Resta a 1 PS', 'Endures', 'In questo turno resta con almeno 1 PS', 'Survives this turn with at least 1 HP'],
   117: ['×2 a turno', 'Doubles each turn', 'Attacca per 5 turni, ogni volta più forte', 'Attacks for 5 turns, stronger each time'],
   119: ['×2 se ripetuta', '×2 when repeated', 'Più forte a ogni uso consecutivo', 'Stronger with each consecutive use'],
@@ -96,8 +98,12 @@ const SEQ = {
   129: ['Toglie trappole', 'Clears hazards', 'Libera da Punte, Levitoroccia, Fiocchi Tossici e trappole', 'Removes Spikes, Stealth Rock, Toxic Spikes and binding'],
   132: ['Cura (meteo)', 'Heals (weather)', 'Recupera PS: metà, 2/3 col sole, 1/4 con altri meteo', 'Restores HP: half, 2/3 in sun, 1/4 in other weather', { c: 'ef-su', solo: 1 }],
   135: ['Tipo variabile', 'Variable type', 'Il tipo dipende dal Pokémon', 'Its type depends on the Pokémon'],
-  136: ['Pioggia 5 turni', 'Rain 5 turns', 'Pioggia per 5 turni', 'Rain for 5 turns'],
-  137: ['Sole 5 turni', 'Sun 5 turns', 'Sole per 5 turni', 'Sun for 5 turns'],
+  136: [['Acqua ×1,5', 'Water ×1.5', 'Le mosse Acqua fanno ×1,5 di danni', 'Water moves deal ×1.5 damage', { c: 'ef-su' }],
+    ['Fuoco ×0,5', 'Fire ×0.5', 'Le mosse Fuoco fanno metà danni', 'Fire moves deal half damage', { c: 'ef-giu' }],
+    ['5 turni', '5 turns', 'Pioggia per 5 turni (8 con Rocciaumida). Tuono e Tifone non mancano; Solarraggio ha metà potenza; Mattindoro, Sintesi e Lucelunare curano 1/4', 'Rain for 5 turns (8 with Damp Rock). Thunder and Hurricane never miss; Solar Beam has half power; Morning Sun, Synthesis and Moonlight heal 1/4']],
+  137: [['Fuoco ×1,5', 'Fire ×1.5', 'Le mosse Fuoco fanno ×1,5 di danni', 'Fire moves deal ×1.5 damage', { c: 'ef-su' }],
+    ['Acqua ×0,5', 'Water ×0.5', 'Le mosse Acqua fanno metà danni', 'Water moves deal half damage', { c: 'ef-giu' }],
+    ['5 turni', '5 turns', 'Sole per 5 turni (8 con Rocciacalda). Solarraggio senza carica; nessuno viene congelato; Tuono e Tifone hanno precisione 50%; Mattindoro, Sintesi e Lucelunare curano 2/3', 'Sun for 5 turns (8 with Heat Rock). Solar Beam needs no charge; nobody gets frozen; Thunder and Hurricane have 50% accuracy; Morning Sun, Synthesis and Moonlight heal 2/3']],
   142: ['Att al massimo', 'Max Atk', 'Perde metà dei PS e porta l\'Attacco al massimo', 'Loses half its HP to maximize Attack', { c: 'ef-su', solo: 1 }],
   143: ['Copia modifiche', 'Copies stats', 'Copia le modifiche alle statistiche del bersaglio', 'Copies the target\'s stat changes'],
   144: ['Restituisce ×2', 'Returns ×2', 'Restituisce il doppio dei danni speciali subiti nel turno', 'Returns double the special damage taken this turn'],
@@ -116,7 +122,9 @@ const SEQ = {
   159: ['3 turni, niente sonno', 'Uproar', 'Attacca per 3 turni; nessuno può addormentarsi', 'Attacks for 3 turns; nobody can fall asleep'],
   160: ['Sé Dif/D.Sp +1', 'Self Def/SpD +1', 'Accumula energia (fino a 3 volte) per Sfoghenergia e Introenergia: Difesa e Difesa Speciale +1 a ogni uso', 'Stockpiles (up to 3) for Spit Up and Swallow: Defense and Sp. Def +1 each time', { c: 'ef-su' }],
   162: ['Cura (Accumulo)', 'Heals (Stockpile)', 'Recupera più PS quanto più ha accumulato', 'Restores more HP the more it has stockpiled', { c: 'ef-su', solo: 1 }],
-  164: ['Grandine 5 turni', 'Hail 5 turns', 'Grandine per 5 turni', 'Hail for 5 turns'],
+  164: [['Danni 1/16 a turno', 'Damage 1/16 per turn', 'Ogni turno toglie 1/16 dei PS a chi non è Ghiaccio', 'Each turn deals 1/16 HP to Pokémon that are not Ice', { c: 'ef-giu' }],
+    ['Bora non manca', 'Blizzard sure hit', 'Con la grandine Bora non manca mai', 'In hail Blizzard never misses'],
+    ['5 turni', '5 turns', 'Grandine per 5 turni (8 con Rocciagelo)', 'Hail for 5 turns (8 with Icy Rock)']],
   168: ['Va KO', 'User faints', 'Chi la usa va KO', 'The user faints', { c: 'ef-giu' }],
   170: ['Fallisce se colpito', 'Fails if hit', 'Fallisce se chi la usa viene colpito prima', 'Fails if the user is hit first', { c: 'ef-giu' }],
   171: ['×2 su paralizzato', '×2 vs paralysis', 'Doppia potenza se il bersaglio è paralizzato (e lo cura)', 'Double power against paralysis (and cures it)'],
@@ -236,11 +244,21 @@ const NOMI = {
   eerieimpulse: [],
   kingsshield: [['Protezione', 'Protects', 'Si protegge dagli attacchi per un turno; chi lo tocca perde Attacco', 'Protects from attacks this turn; contact lowers the attacker\'s Attack']],
   spikyshield: [['Protezione', 'Protects', 'Si protegge per un turno; chi lo tocca perde 1/8 dei PS', 'Protects this turn; contact costs the attacker 1/8 HP']],
-  grassyterrain: [['Campo 5 turni', 'Terrain 5 turns', 'Campo Erboso: Erba ×1,3 e cura 1/16 a turno per chi è a terra', 'Grassy Terrain: Grass ×1.3 and 1/16 HP per turn for grounded Pokémon']],
-  mistyterrain: [['Campo 5 turni', 'Terrain 5 turns', 'Campo Nebbioso: niente stati e Drago ×0,5 per chi è a terra', 'Misty Terrain: no status and Dragon ×0.5 for grounded Pokémon']],
-  electerrain: [['Campo 5 turni', 'Terrain 5 turns', 'Campo Elettrico: Elettro ×1,3 e niente sonno per chi è a terra', 'Electric Terrain: Electric ×1.3 and no sleep for grounded Pokémon']],
-  electricterrain: [['Campo 5 turni', 'Terrain 5 turns', 'Campo Elettrico: Elettro ×1,3 e niente sonno per chi è a terra', 'Electric Terrain: Electric ×1.3 and no sleep for grounded Pokémon']],
-  psychicterrain: [['Campo 5 turni', 'Terrain 5 turns', 'Campo Psichico: Psico ×1,3 e niente priorità contro chi è a terra', 'Psychic Terrain: Psychic ×1.3 and no priority moves against grounded Pokémon']],
+  grassyterrain: [['Erba ↑', 'Grass ↑', 'Le mosse Erba di chi è a terra sono più forti', 'Grass moves of grounded Pokémon are stronger', { c: 'ef-su' }],
+    ['Cura a turno', 'Heals each turn', 'Chi è a terra recupera 1/16 dei PS a ogni turno', 'Grounded Pokémon restore 1/16 HP each turn', { c: 'ef-su' }],
+    ['5 turni', '5 turns', 'Campo Erboso per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Grassy Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
+  mistyterrain: [['Niente stati', 'No status', 'Chi è a terra non subisce problemi di stato né confusione', 'Grounded Pokémon cannot get status problems or confusion', { c: 'ef-su' }],
+    ['Drago ×0,5', 'Dragon ×0.5', 'Le mosse Drago contro chi è a terra fanno metà danni', 'Dragon moves deal half damage to grounded Pokémon', { c: 'ef-giu' }],
+    ['5 turni', '5 turns', 'Campo Nebbioso per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Misty Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
+  electerrain: [['Elettro ↑', 'Electric ↑', 'Le mosse Elettro di chi è a terra sono più forti', 'Electric moves of grounded Pokémon are stronger', { c: 'ef-su' }],
+    ['Niente sonno', 'No sleep', 'Chi è a terra non può addormentarsi', 'Grounded Pokémon cannot fall asleep', { c: 'ef-su' }],
+    ['5 turni', '5 turns', 'Campo Elettrico per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Electric Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
+  electricterrain: [['Elettro ↑', 'Electric ↑', 'Le mosse Elettro di chi è a terra sono più forti', 'Electric moves of grounded Pokémon are stronger', { c: 'ef-su' }],
+    ['Niente sonno', 'No sleep', 'Chi è a terra non può addormentarsi', 'Grounded Pokémon cannot fall asleep', { c: 'ef-su' }],
+    ['5 turni', '5 turns', 'Campo Elettrico per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Electric Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
+  psychicterrain: [['Psico ↑', 'Psychic ↑', 'Le mosse Psico di chi è a terra sono più forti', 'Psychic moves of grounded Pokémon are stronger', { c: 'ef-su' }],
+    ['Niente priorità', 'No priority', 'Chi è a terra non può essere colpito da mosse con priorità', 'Grounded Pokémon cannot be hit by priority moves', { c: 'ef-su' }],
+    ['5 turni', '5 turns', 'Campo Psichico per 5 turni (vale per chi tocca terra: non Volante né Levitazione)', 'Psychic Terrain for 5 turns (only grounded Pokémon: not Flying or Levitate)']],
   magicroom: [['Niente strumenti 5 turni', 'No items 5 turns', 'Per 5 turni gli strumenti tenuti non hanno effetto', 'For 5 turns held items have no effect']],
   partingshot: [['Att/A.Sp −1', 'Atk/SpA −1', 'Attacco −1, Attacco Speciale −1 al bersaglio', 'Attack −1, Sp. Atk −1 to the target', { c: 'ef-su' }],
     ['Poi cambia', 'Then switches', 'Dopo torna nella squadra e ne entra un altro', 'Then switches out']],
@@ -291,8 +309,9 @@ export function effettiMossa(d, nomeEn, l = 0) {
   const perc = (p) => (p > 0 && p < 100 ? ` ${p}%` : '');
   const nome = NOMI[norma(nomeEn)];
   const seq = nome ? null : SEQ[d.sequenza];
-  const seqOk = seq && !(seq[4]?.d && !danno) && !(seq[4]?.s && danno);
-  const via = nome?.some((x) => x[4]?.via) || (seqOk && seq[4]?.solo) || nome?.some((x) => x[4]?.solo);
+  const opzSeq = seq ? (Array.isArray(seq[0]) ? seq[0][4] : seq[4]) : null;
+  const seqOk = seq && !(opzSeq?.d && !danno) && !(opzSeq?.s && danno);
+  const via = nome?.some((x) => x[4]?.via) || (seqOk && opzSeq?.solo) || nome?.some((x) => x[4]?.solo);
 
   // problema di stato
   const st = STATI[d.stato];
@@ -345,7 +364,8 @@ export function effettiMossa(d, nomeEn, l = 0) {
       d.priorita > 0 ? ['Agisce prima delle mosse normali', 'Moves before normal moves'][l] : ['Agisce dopo le mosse normali', 'Moves after normal moves'][l]);
   }
   // effetto dello script (sequenza) o della mossa
-  for (const e of nome ?? (seqOk && d.sequenza !== 36 ? [seq] : [])) {
+  // una sequenza può avere più etichette (il meteo: cosa potenzia, cosa indebolisce, quanto dura)
+  for (const e of nome ?? (seqOk && d.sequenza !== 36 ? (Array.isArray(seq[0]) ? seq : [seq]) : [])) {
     const c = e[4]?.c || (e[4]?.se ? 'ef-su' : 'ef-neu');
     add(e[l], c, e[2 + l]);
   }
