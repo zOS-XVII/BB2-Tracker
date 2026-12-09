@@ -22,6 +22,7 @@ const ETICHETTE = {
   warp: ['Warp Ride', 'Warp Ride'],
   segreti: ['Segreti', 'Secrets'],
   pokedex: ['Pokédex', 'Pokédex'],
+  statBase: ['Statistiche base', 'Base stats'],
   dexnav: ['DexNav', 'DexNav'],
   fonte: ['Dati dalla guida di', 'Data from the guide by'],
   // filtri
@@ -118,6 +119,8 @@ const stato = {
   modalita: 'normal',     // 'easy' | 'normal' | 'challenge'
   stagione: 0,            // 0 primavera ... 3 inverno
   dexQ: '', dexTipo: null, dexOrd: { k: 'd', dir: 1 },
+  // filtro per voto delle statistiche base: quale statistica ('b' = totale, 0-5) e quali lettere (vuoto = tutte)
+  dexVotoK: 'b', dexVoti: [],
   selvQ: '', selvTipo: null,
   lr: 25, n: 5,           // calcolatore del DexNav
   daGioco: {},            // scelte lette dal gioco dal tracker (starter, stagione)
@@ -709,7 +712,7 @@ function righeDex(d) {
   const q = stato.dexQ.trim().toLowerCase().replace(/^#/, '');
   const t = stato.dexTipo;
   const num = /^\d+$/.test(q) ? +q : null;
-  const passa = (m) => (t == null || m.t.includes(t)) && (!q || (num != null ? m.d === num : testoDex(d, m).includes(q)));
+  const passa = (m) => (t == null || m.t.includes(t)) && votoOk(m) && (!q || (num != null ? m.d === num : testoDex(d, m).includes(q)));
   let r = D.mons;
   const { k, dir } = stato.dexOrd;
   if (k !== 'd' || dir !== 1) {
@@ -723,9 +726,14 @@ function testoDex(d, m) {
   return [m.n, d.t(m.n), ...m.t.flatMap((t) => [D.types[t], d.t(D.types[t])]),
     ...[...m.a, m.h ?? 0].filter(Boolean).flatMap((a) => [D.abilities[a]?.[0] ?? '', d.t(D.abilities[a]?.[0])])].join(' ').toLowerCase();
 }
-/** Il valore a destra di ogni riga: la statistica usata per ordinare, altrimenti il totale. */
+/** Filtro delle statistiche base: il voto (D-S) della statistica scelta è tra le lettere scelte. */
+const valoreVoto = (m) => (stato.dexVotoK === 'b' ? totale(m) : m.s[stato.dexVotoK]);
+function votoOk(m) {
+  return !stato.dexVoti.length || stato.dexVoti.includes(voto(valoreVoto(m), stato.dexVotoK === 'b').l);
+}
+/** Il valore a destra di ogni riga: la statistica usata per ordinare; se no quella del filtro dei voti; se no il totale. */
 function valoreDex(m) {
-  const k = stato.dexOrd.k;
+  const k = typeof stato.dexOrd.k === 'number' ? stato.dexOrd.k : stato.dexVoti.length ? stato.dexVotoK : 'b';
   const numero = typeof k === 'number';
   const v = numero ? m.s[k] : totale(m);
   return `${v}${etVoto(v, !numero)}`;
@@ -738,6 +746,10 @@ function pokedex(d) {
     .map(([v, s]) => `<option value="${v}"${String(k) === v ? ' selected' : ''}>${d.e(s)}</option>`).join('');
   const chipTipi = chip('data-g-dextipo=""', d.e(d.l('tutti')), stato.dexTipo == null) + D.types.map((t, i) =>
     chip(`data-g-dextipo="${i}"`, d.te(t), stato.dexTipo === i, `--c:${colore(d, i)};--ink:${testoSu(colore(d, i))}`)).join('');
+  const opzVoto = [['b', d.l('totale')], ...d.statNomi.map((s, i) => [String(i), s])]
+    .map(([v, s]) => `<option value="${v}"${String(stato.dexVotoK) === v ? ' selected' : ''}>${d.e(s)}</option>`).join('');
+  const chipVoti = chip('data-g-dexvoto=""', d.e(d.l('tutti')), !stato.dexVoti.length) + ['S', 'A', 'B', 'C', 'D'].map((l) =>
+    chip(`data-g-dexvoto="${l}"`, l, stato.dexVoti.includes(l), `--c:${COLORI_VOTO[l]};--ink:${testoSu(COLORI_VOTO[l])}`)).join('');
   const elenco = righe.map(({ m, ok }) => `<div class="g-dex-voce${ok ? '' : ' g-noq'}" data-k="${d.e(m.k)}">${d.link('pokemon', m.k,
     `<span class="g-dex-num smorto">#${String(m.d).padStart(3, '0')}</span><span class="g-icona">${icona(d, m.k, m.i)}</span>` +
     `<span class="g-dex-nome">${d.te(m.n)}${m.tag ? ` <span class="g-et g-tag">${d.e(m.tag)}</span>` : ''}</span>` +
@@ -754,6 +766,7 @@ function pokedex(d) {
           <button type="button" class="g-chip" data-g-dexdir>${stato.dexOrd.dir > 0 ? '↑' : '↓'}</button>
           <span class="smorto g-piccolo"><span data-g-conta>${conta}</span> ${d.e(d.l('pokemonT'))}</span></div>
         <div class="g-gruppo g-dex-tipi">${chipTipi}</div>
+        <div class="g-gruppo g-dex-voti"><span class="smorto">${d.e(d.l('statBase'))}</span><select class="g-select" data-g-dexvotok>${opzVoto}</select>${chipVoti}</div>
       </div>
       <div class="g-box g-dex-elenco" data-g-dexelenco>${elenco}</div>
       <p class="g-vuoto${conta ? ' g-nascosto' : ''}" data-g-dexvuoto>${d.e(d.l('nessunRisultato'))}</p>
@@ -1626,7 +1639,7 @@ function collega(pag, ctx) {
       nomi.setAttribute('aria-pressed', String(m.classList.contains('g-tutti-nomi')));
       return;
     }
-    const el = ev.target.closest?.('[data-g-imposta],[data-g-scegli],[data-g-tier],[data-g-vai],[data-g-dextipo],[data-g-dexdir],[data-g-dn-n],[data-g-selvtipo]');
+    const el = ev.target.closest?.('[data-g-imposta],[data-g-scegli],[data-g-tier],[data-g-vai],[data-g-dextipo],[data-g-dexvoto],[data-g-dexdir],[data-g-dn-n],[data-g-selvtipo]');
     if (!el || !pag.contains(el)) return;
     const ds = el.dataset;
     if (ds.gImposta != null) {
@@ -1648,6 +1661,11 @@ function collega(pag, ctx) {
     } else if (ds.gDextipo != null) {
       const t = ds.gDextipo === '' ? null : +ds.gDextipo;
       stato.dexTipo = stato.dexTipo === t ? null : t;
+      aggiornaDex(pag, ctx);
+    } else if (ds.gDexvoto != null) {
+      // più lettere insieme (es. S e A); «Tutto» toglie il filtro
+      const l = ds.gDexvoto;
+      stato.dexVoti = !l ? [] : stato.dexVoti.includes(l) ? stato.dexVoti.filter((x) => x !== l) : [...stato.dexVoti, l];
       aggiornaDex(pag, ctx);
     } else if (ds.gSelvtipo != null) {
       const t = ds.gSelvtipo === '' ? null : +ds.gSelvtipo;
@@ -1680,6 +1698,9 @@ function collega(pag, ctx) {
     if (el.matches?.('[data-g-dexord]')) {
       const k = /^\d$/.test(el.value) ? +el.value : el.value;
       stato.dexOrd = { k, dir: k === 'd' || k === 'n' ? 1 : -1 };
+      aggiornaDex(pag, ctx);
+    } else if (el.matches?.('[data-g-dexvotok]')) {
+      stato.dexVotoK = /^\d$/.test(el.value) ? +el.value : 'b';
       aggiornaDex(pag, ctx);
     }
   });
@@ -1762,6 +1783,12 @@ function aggiornaDex(pag, ctx) {
     const t = b.dataset.gDextipo === '' ? null : +b.dataset.gDextipo;
     b.setAttribute('aria-pressed', String(stato.dexTipo === t));
   });
+  box.querySelectorAll('[data-g-dexvoto]').forEach((b) => {
+    const l = b.dataset.gDexvoto;
+    b.setAttribute('aria-pressed', String(l ? stato.dexVoti.includes(l) : !stato.dexVoti.length));
+  });
+  const selv = box.querySelector('[data-g-dexvotok]');
+  if (selv) selv.value = String(stato.dexVotoK);
 }
 
 /** DexNav: ricalcola il risultato e segna la fascia del livello di ricerca. */

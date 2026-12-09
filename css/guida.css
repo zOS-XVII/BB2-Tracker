@@ -54,7 +54,9 @@
   border: var(--r-linea) solid #45464d; cursor: pointer; }
 .trk .g-chip:hover { color: var(--r-testo); border-color: var(--r-bordo); }
 .trk .g-chip[aria-pressed='true'] { background: var(--r-testa); color: var(--r-giallo); border-color: var(--r-giallo); }
-.trk .g-dex-tipi .g-chip[style][aria-pressed='true'] { background: var(--c); color: var(--ink); border-color: var(--r-testo); }
+.trk .g-dex-tipi .g-chip[style][aria-pressed='true'], .trk .g-dex-voti .g-chip[style][aria-pressed='true'] { background: var(--c); color: var(--ink); border-color: var(--r-testo); }
+/* lettere del filtro delle statistiche base: colore della fascia attenuato finché non sono scelte */
+.trk .g-dex-voti .g-chip[style] { min-width: 1.8em; font-weight: 800; color: var(--r-testo); background: color-mix(in srgb, var(--c) 28%, #15161a); border-color: color-mix(in srgb, var(--c) 60%, #15161a); }
 .trk .g-cerca, .trk .g-select, .trk .g-num { font: inherit; font-size: .85em; padding: .1em .35em; background: #0f1014; color: var(--r-testo);
   border: var(--r-linea) solid var(--r-bordo); border-radius: 0; min-width: 0; }
 .trk .g-cerca { width: 100%; }
